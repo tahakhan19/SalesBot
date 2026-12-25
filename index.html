@@ -195,8 +195,8 @@
       "ZAQ 7-Step":{
         stages:["Prepare","Introduction","Elevator pitch","Qualify","Handle objections","Present","Close"],
         open:n=>"Hi, this is John Marshall with ZAQ Creative. I saw your Facebook post saying you're looking for "+n+". That's work we do, so I wanted to reach out. Are you still looking?",
-        pitch:p=>"We help with "+p.pitch.toLowerCase()+" I wanted to understand what you need most and see if we're a fit.",
-        qualify:p=>"What are you hoping to get from "+p.q1.toLowerCase()+" What have you tried so far? What would a good result look like? Who else will help make the decision?",
+        pitch:p=>p.pitch+" I wanted to understand what you need most and see if we're a fit.",
+        qualify:p=>p.q1+" What have you tried so far? What would a good result look like? Who else will help make the decision?",
         objection:"That makes sense. Which part are you weighing most: whether the service fits, what's included, timing, or cost? Thanks for telling me. I'll answer that directly and be clear about what we can and can't promise.",
         present:p=>"From what you've told me, I'd start with "+p.scope+". I'll put the deliverables, timeline, and full fee in writing before any work begins. We can agree how to review progress. Does that sound like it addresses the need you described?",
         close:"Would you like me to send the written scope and fee for you to review? If yes, I'll send it today and we can go through questions together. If no, that's completely fine; I won't keep chasing you."
@@ -204,8 +204,8 @@
       "Alex Hormozi · CLOSER":{
         stages:["Prepare","Clarify","Label","Overview","Explain the fit","Reinforce value","Next step"],
         open:n=>"Hi, this is John Marshall from ZAQ Creative. I saw your Facebook post about looking for "+n+". What made you start looking now?",
-        pitch:p=>"We work on "+p.pitch.toLowerCase()+" Before I explain anything, can I ask what result would make this worthwhile for you?",
-        qualify:p=>"What would you most like "+p.q1.toLowerCase()+" What's happening today that makes that important? What have you already tried, and what would a useful outcome look like?",
+        pitch:p=>p.pitch+" Before I explain anything, can I ask what result would make this worthwhile for you?",
+        qualify:p=>"What outcome would make this worthwhile for you? "+p.q1+" What have you tried so far?",
         objection:"Totally fair. It sounds like there's one part you want to get clear before deciding. Is it the fit, the process, the timing, or the investment? I'll explain that part plainly, including any limitation.",
         present:p=>"Given what you said, the most direct starting point is "+p.scope+". That gives us a defined piece of work to review together. I'll put the scope, timing, and fee in writing; the business outcome itself isn't something I can guarantee. Would that solve the problem you described?",
         close:"Does this feel like the right fit to review further? If yes, I'll send the written scope and fee today. If you want to pause or pass, just say so and I'll respect that."
@@ -213,8 +213,8 @@
       "Grant Cardone · Sales Process":{
         stages:["Prepare","Connect","Find the need","Present","Check fit","Resolve concern","Ask and confirm"],
         open:n=>"Hey, John Marshall calling from ZAQ Creative. I saw your Facebook post saying you need "+n+". Are you still looking for someone?",
-        pitch:p=>"That's a service we provide: "+p.pitch.charAt(0).toLowerCase()+p.pitch.slice(1)+" What are you trying to get done first?",
-        qualify:p=>"What exactly do you need from "+p.q1.toLowerCase()+" When do you want to get started? What budget range have you set? Who signs off on the work?",
+        pitch:p=>p.pitch+" What are you trying to get done first?",
+        qualify:p=>p.q1+" What is the biggest thing you want solved? When are you hoping to start? Who signs off on the work?",
         objection:"I hear you. What specifically would you need to see to feel comfortable moving ahead: a clearer scope, timing, examples, or the fee? I'll answer that point and then you can tell me whether it works.",
         present:p=>"Here's what I'd propose: "+p.scope+". We agree the scope, timeline, and full fee in writing first. No hidden items and no promised results we can't control. Does that cover what you need?",
         close:"If the scope and fee look right, shall I send the written proposal today? We can schedule a short review after you've seen it. If it isn't right, tell me and we'll leave it there."
@@ -222,7 +222,7 @@
       "Jordan Belfort · Straight Line":{
         stages:["Prepare","Build rapport","Establish the goal","Identify the gap","Address concern","Present the fit","Confirm next step"],
         open:n=>"Hi, this is John Marshall with ZAQ Creative. I came across your Facebook post looking for "+n+". I thought I'd contact you directly. Is now an okay time to see if we may be a fit?",
-        pitch:p=>"We help with "+p.pitch.toLowerCase()+" Tell me what you're aiming to accomplish, and I'll keep this focused on that.",
+        pitch:p=>p.pitch+" Tell me what you're aiming to accomplish, and I'll keep this focused on that.",
         qualify:p=>"What is the main outcome you want from "+p.q1.toLowerCase()+" What's stopping you getting there now? What matters most when choosing someone to do this?",
         objection:"I understand. To make sure I address the real hesitation, is it confidence in the approach, whether the scope fits, timing, or cost? I'll be straight about the evidence and the limits.",
         present:p=>"Based on your goal, the fit I'd suggest is "+p.scope+". The written plan will spell out exactly what's included, timing, and fee. We can judge the work against agreed milestones, not a guaranteed business result. Does that line up with what you're looking for?",
@@ -231,8 +231,8 @@
       "Chris Voss · Tactical Empathy":{
         stages:["Prepare","Open","Listen and label","Calibrated questions","Explore concern","Summarize and propose","Agree next step"],
         open:n=>"Hi, John Marshall here with ZAQ Creative. I saw your Facebook post about needing "+n+". It sounds like you're looking for the right help. Are you open to telling me a little about what you need?",
-        pitch:p=>"We work on "+p.pitch.toLowerCase()+" I don't want to assume that's exactly what you need; what would be most useful to sort out first?",
-        qualify:p=>"It sounds like "+p.q1.toLowerCase()+" What makes that difficult right now? What would a better situation look like? What should I understand about the way you need this handled?",
+        pitch:p=>p.pitch+" I don't want to assume that's exactly what you need; what would be most useful to sort out first?",
+        qualify:p=>"What would a better result look like for you? "+p.q1+" What makes this important now? What should I understand about how you need this handled?",
         objection:"It sounds like something about the offer doesn't feel settled. What part gives you the most pause? Let me make sure I understand: you're concerned about that before committing. Is that right?",
         present:p=>"Let me check I've got it: you need a practical way to address this. A possible first step is "+p.scope+". I'll send the scope, timing, and fee in writing, and you can tell me what I've missed. What would you change?",
         close:"What would be a sensible next step from your side? I can send the written scope and fee today, or we can stop here if it's not useful. Which would you prefer?"
@@ -240,7 +240,7 @@
       "Neil Rackham · SPIN":{
         stages:["Prepare","Situation","Problem","Implication","Need-payoff","Present the fit","Agree next step"],
         open:n=>"Hi, this is John Marshall at ZAQ Creative. I saw your Facebook post looking for "+n+". What prompted you to look for help at this point?",
-        pitch:p=>"We provide "+p.pitch.toLowerCase()+" I'd like to understand your current setup before suggesting anything.",
+        pitch:p=>p.pitch+" I'd like to understand your current setup before suggesting anything.",
         qualify:p=>"How are you handling this today? "+p.q1+" What problem is that causing? If it stays the same, what does it affect? If you could fix it, what would improve for you?",
         objection:"That's useful to know. What information would help you judge this properly? Is the open question about the service fit, how the work is done, the timing, or the fee?",
         present:p=>"You said the main issue is this: "+p.q2+" A possible response is "+p.scope+". That would be scoped and priced in writing, with progress measures agreed in advance. Would that help with the problem you described?",
@@ -249,8 +249,8 @@
       "Jill Konrath · SNAP":{
         stages:["Prepare","Open simply","Be relevant","Align priorities","Clarify concern","Offer a simple fit","Easy next step"],
         open:n=>"Hi, John Marshall with ZAQ Creative. I saw your Facebook post for "+n+". Quick check: are you still looking?",
-        pitch:p=>"We help with "+p.pitch.toLowerCase()+" If you're still looking, I can ask two quick questions and tell you whether our service is relevant.",
-        qualify:p=>"What matters most about "+p.q1.toLowerCase()+" What's the biggest issue with the current approach? What would make this worth your time?",
+        pitch:p=>p.pitch+" If you're still looking, I can ask two quick questions and tell you whether our service is relevant.",
+        qualify:p=>p.q1+" Which part matters most to you? What is the biggest issue with the current approach? What would make this worth your time?",
         objection:"Fair enough. What's the one thing that needs to be clearer before you can decide: fit, timing, scope, or fee? I'll keep the answer direct.",
         present:p=>"The simple option I'd suggest is "+p.scope+". I'll send the exact scope, timing, and fee in writing, so you can quickly check whether it fits. No outcome guarantee. Is that relevant to what you need?",
         close:"Want me to send the short written scope and fee today? You can review it and decide without a follow-up commitment. If not, no problem."
@@ -258,8 +258,8 @@
       "Saad Sells · Call Style":{
         stages:["Prepare","Permission opener","Reason for call","Focused discovery","Handle the concern","Relevant offer","Book next step"],
         open:n=>"Hey, this is John Marshall from ZAQ Creative. I saw your Facebook post looking for "+n+". Just checking, are you still looking?",
-        pitch:p=>"We do "+p.pitch.toLowerCase()+" What are you trying to get sorted first?",
-        qualify:p=>"What's the main thing you need from this? "+p.q1+" What have you already tried? What's your timing?",
+        pitch:p=>p.pitch+" What are you trying to get sorted first?",
+        qualify:p=>p.q1+" What have you already tried? What is your timing?",
         objection:"Got you. What's the one thing holding you back right now: not sure it's the right fit, the timing, or the price? I'll give you a straight answer.",
         present:p=>"From what you've said, I'd start with "+p.scope+". I'll send the exact deliverables, timing, and fee in writing. Does that cover the main thing you need?",
         close:"Should I send that scope and fee over today? If it looks right, we can book the next step. If not, just let me know and I'll close the loop."
@@ -267,7 +267,7 @@
       "Nicole Cruz · Call Style":{
         stages:["Prepare","Warm opening","Reason for reaching out","Understand the need","Respond with care","Present a fit","Close clearly"],
         open:n=>"Hi, this is John Marshall with ZAQ Creative. I saw your Facebook post saying you were looking for "+n+" and wanted to reach out personally. Are you still looking for help?",
-        pitch:p=>"We support businesses with "+p.pitch.toLowerCase()+" What are you hoping the right person or service will take off your plate?",
+        pitch:p=>p.pitch+" What are you hoping the right person or service will take off your plate?",
         qualify:p=>"Tell me a little about what you need. "+p.q1+" What has been the hardest part so far? What would make you feel good about the decision?",
         objection:"I understand, and thanks for saying it. What part would you like to feel clearer about before deciding? I can walk through that honestly.",
         present:p=>"Based on what you've told me, "+p.scope+" sounds like a sensible place to start. I'll put the scope, timeline, and fee in writing so you can check it. How does that sound?",
