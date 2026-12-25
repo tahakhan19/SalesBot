@@ -314,6 +314,17 @@
         close:"Would you like me to send the written details today? Take a look, and if it feels right we can talk through the next step. If it doesn't, that's okay too."
       }
     };
+    const qualificationPrompts={
+      "ZAQ 7-Step":"“What timing are you working with, and who else should be part of the decision?”",
+      "Alex Hormozi · CLOSER":"“What would need to be true for this to feel like the right solution for you?”",
+      "Grant Cardone · Sales Process":"“When do you want to get this moving, who signs off, and is there a budget range I should work within?”",
+      "Jordan Belfort · Straight Line":"“What would make you confident this is the right provider and the right approach?”",
+      "Chris Voss · Tactical Empathy":"“What would make this feel workable for you, and who else has a say in it?”",
+      "Neil Rackham · SPIN":"“If this were solved, what would improve for you? What would that make possible next?”",
+      "Jill Konrath · SNAP":"“Is this a priority now, and what would make the next step easy to review?”",
+      "Saad Sells · Call Style":"“What's your timing, and who else needs to review the decision?”",
+      "Nicole Cruz · Call Style":"“What's your ideal timeline, and who else would you like included?”"
+    };
     function updatePitch(){
       const profile=serviceProfiles[service.value]||serviceProfiles["Other Services"];
       const n=facebookNeeds[service.value]||facebookNeeds["Other Services"];
@@ -386,7 +397,7 @@
         "• "+questions[3],
         "",
         "03 · QUALIFY THE FIT",
-        script.qualify(profile),
+        qualificationPrompts[selectedStyle]||qualificationPrompts["ZAQ 7-Step"],
         "",
         "PAUSE AND ASK · CHECK THE DETAILS",
         "• "+questions[4],
