@@ -25,7 +25,7 @@
     .footnote{margin-top:13px;text-align:center;color:#a2abb7;font-size:9px}
     @media(max-width:650px){.page{padding:0 15px 28px}.top{height:58px}.intro{padding:25px 0 18px}.intro h1{font-size:25px}.tabs-wrap{max-width:none}.content{margin-top:13px}.panel-head{padding:15px 14px 12px}.tools{padding:0 14px 12px;flex-direction:column}.objections{grid-template-columns:1fr;padding:0 14px 14px}.pitch-controls{padding:0 14px 13px;grid-template-columns:1fr}.pitch-empty,.flow{margin-right:14px;margin-left:14px}.pitch-empty{margin-bottom:14px}.stages{grid-template-columns:1fr 1fr}}
     @media(max-width:380px){.stage{padding:9px}.tab{font-size:10px;gap:6px}.tab svg{width:14px;height:14px}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+    .pitch-layout{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.55fr);gap:14px;align-items:start;padding:0 19px 19px}.pitch-left{min-width:0}.pitch-left .lead-prompt{margin:0}.pitch-live-column{min-width:0}.pitch-live-column .prompt-output{margin:0}.pitch-live-column .flow{margin:12px 0 0}.pitch-live-column .script-workspace{grid-template-columns:minmax(230px,.84fr) minmax(0,1.16fr);gap:10px}.pitch-live-column .answer-panel{padding:11px}.pitch-live-column .script-panel{padding:11px}@media(max-width:900px){.pitch-layout{grid-template-columns:1fr}.pitch-left .lead-prompt{margin:0}.pitch-live-column .script-workspace{grid-template-columns:minmax(250px,.85fr) minmax(0,1.15fr)}}@media(max-width:650px){.pitch-layout{padding:0 14px 14px}.pitch-live-column .script-workspace{grid-template-columns:1fr}.pitch-live-column .flow-top{padding-right:0;padding-left:0}}    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
   </style>
 </head>
 <body>
@@ -53,7 +53,8 @@
         <div class="panel">
           <div class="panel-head"><div><h2>Sales pitch builder</h2><p>Short call scripts tailored to your service, using a clear seven-step flow.</p></div></div>
 
-          <section class="lead-prompt" aria-labelledby="lead-prompt-title">
+          <div class="pitch-layout">
+            <div class="pitch-left">          <section class="lead-prompt" aria-labelledby="lead-prompt-title">
             <div class="lead-prompt-head"><div><h3 id="lead-prompt-title">Quick lead brief</h3><p>Enter what the lead asked for. Build a spoken call script from this lead, service, and framework.</p></div><span class="local-tag">Stays in this page</span></div>
             <div class="lead-inputs">
               <label class="field"><span>LEAD FIRST NAME</span><input id="lead-name" class="lead-input" maxlength="80" autocomplete="off" placeholder="Jacob (optional)"></label>
@@ -64,7 +65,8 @@
               <label class="field"><span>WHAT ARE THEY LOOKING FOR?</span><textarea id="lead-brief" class="lead-textarea" maxlength="2500" placeholder="Paste their post or write a short summary of what they need and the details they shared."></textarea></label>
             </div>
             <div class="lead-prompt-actions"><button type="button" class="generate-prompt" id="build-prompt">Generate my script</button><span id="prompt-status" role="status" aria-live="polite">Lead details stay in this page.</span></div>
-            <div class="prompt-output" id="prompt-output" hidden>
+          </section></div>
+            <div class="pitch-live-column">            <div class="prompt-output" id="prompt-output" hidden>
               <div class="script-workspace">
                 <section class="answer-panel"><h4>Lead answers</h4><p>Fill each answer as you get it. The script and next question update beside this panel.</p><div class="answer-fields" id="answer-fields"></div></section>
                 <section class="script-panel" aria-label="Live sales script">
@@ -74,9 +76,7 @@
                   <div class="lead-prompt-actions"><button type="button" class="copy-prompt" id="copy-prompt">Copy script</button><span id="copy-status" role="status" aria-live="polite"></span></div>
                 </section>
               </div>
-            </div>
-          </section>
-          <div class="flow show" id="pitch-flow">
+            </div>          <div class="flow show" id="pitch-flow">
             <div class="flow-top"><strong id="flow-title"></strong><span class="saved-tag">Original, concise script</span></div>
             <div class="stages" id="pitch-stages"></div>
             <div class="pitch-note" id="pitch-note"></div>
@@ -88,6 +88,7 @@
               <article><b>4 · Real cost</b><span>Discuss the cost of delay only when it is concrete and agreed by them.</span></article>
               <article><b>5 · Easy next step</b><span>Offer one low-friction next step and let them choose or decline.</span></article>
             </div></section>
+          </div></div>
           </div>
         </div>
       </div>
@@ -395,6 +396,21 @@
       "Mobile App Development":"“Before I explain our approach, quick introduction: I'm John Marshall from ZAQ Creative. I work on mobile apps designed around the main task users need to complete.”",
       "Other Services":"“Before I explain our approach, quick introduction: I'm John Marshall from ZAQ Creative. I help businesses define a practical service scope around the outcome they want.”"
     };
+    const serviceProcesses={
+      "Website Development":"“Once you sign up, I'll send a short questionnaire about your business, logo, preferred colors and fonts, content, and the pages or features you need. After I receive it, I'll share the first mockups within 24–42 hours. We move through three phases: design, development, and deployment. You review and approve the design before we build; then we test the key pages and actions before launch.”",
+      "Grant Writing":"“Once you sign up, I'll send a questionnaire about your organization, program, funding need, budget, supporting evidence, and deadline. I'll forward the completed brief to our research team to check the opportunity and prepare an initial draft outline. I'll share that with you for approval. Once you approve the direction, our writing team develops the application, then we review it with you before the final handoff. Funding decisions are made by the funder, so an award can't be guaranteed.”",
+      "SEO":"“After sign-up, I'll send a questionnaire about your services, locations, customers, website, and current search goals. We'll review the site and prepare a prioritized SEO plan for your approval. Then we'll complete the agreed technical and content work, track the agreed measures, and share progress. Search rankings and traffic outcomes aren't guaranteed.”",
+      "Digital Marketing":"“After sign-up, I'll send a questionnaire about your audience, offer, goals, current channels, budget, and tracking. We'll prepare a campaign plan and measurement setup for your review. After you approve the plan and creative, we'll launch the agreed campaigns, monitor the results, and use the data to recommend adjustments.”",
+      "Social Media Management":"“After sign-up, I'll send a questionnaire about your audience, platforms, brand voice, content, and approval process. We'll prepare a content calendar and sample posts for your review. Once you approve the direction, we'll create and schedule the agreed content, then share performance updates so we can adjust the plan together.”",
+      "Branding and Logo Design":"“After sign-up, I'll send a creative questionnaire about your audience, positioning, preferred styles, colors, typography, and where the identity will be used. We'll prepare initial directions and logo concepts for your feedback. After you choose a direction, we'll refine the approved concept and deliver the agreed final files and usage formats.”",
+      "Graphic Design":"“After sign-up, I'll confirm the brief, audience, copy, brand references, sizes, formats, and deadline. We'll create the first design draft for your review. Once you give feedback, we'll make the agreed revisions, get final approval, and deliver the export files for the intended channels.”",
+      "WordPress":"“After sign-up, I'll send a questionnaire about your goals, pages, content, features, integrations, and hosting. We'll map the site structure and share the design direction for approval. Then we'll build it in WordPress, add the agreed content and integrations, test the key actions on mobile and desktop, and launch after your approval with a handover.”",
+      "Custom Web Apps":"“After sign-up, we'll document the users, workflow, data, integrations, and must-have features. We'll map the first release and share the workflow or prototype for your review. Once you approve the scope, we'll build in agreed milestones, test the main flows with you, and deploy the approved release with handover notes.”",
+      "CRM Setup":"“After sign-up, I'll send a questionnaire about your lead sources, sales stages, team roles, current tools, and reporting needs. We'll map the pipeline and proposed setup for your approval. Then we'll configure the stages, fields, and agreed automations, test them with sample records, and walk your team through the workflow.”",
+      "AI Solutions":"“After sign-up, we'll document the repetitive task, inputs, outputs, tools, review points, and privacy constraints. We'll propose a small pilot with clear success measures. After you approve it, we'll build and test the pilot with human review, check the results together, and only then discuss whether a wider rollout makes sense.”",
+      "Mobile App Development":"“After sign-up, we'll confirm the target users, main tasks, platforms, features, and integrations. We'll share the first user flows or prototype for your approval. Then we'll build the agreed release, test it on the target devices, and prepare deployment. If an app store review is required, its timing depends on the store.”",
+      "Other Services":"“After sign-up, I'll send a short questionnaire to confirm the goal, audience, requirements, materials, timeline, and decision process. I'll turn that into a written scope and first-step plan for your approval. Once you approve it, we'll complete the work in the agreed milestones, share progress for review, and hand over the final deliverables.”"
+    };
     function buildElevator(profile,answers){
       const a=answers.map(value=>value.trim());
       if(service.value==="Website Development"){
@@ -475,28 +491,24 @@
       const nextIndex=answers.findIndex(answer=>!answer.trim());
       const nextBox=document.getElementById("next-question");
       const lastAnswered=answers.reduce((found,answer,index)=>answer.trim()?index:found,-1);
-      nextBox.innerHTML="<b></b><span></span><small></small>";
+      nextBox.innerHTML="<b></b><span></span>";
       if(nextIndex>=0){
         nextBox.querySelector("b").textContent="Next question · "+(nextIndex+1)+" of "+questions.length;
         nextBox.querySelector("span").textContent="“"+questions[nextIndex]+"”";
-        nextBox.querySelector("small").textContent=lastAnswered>=0?"Keep their last answer in mind, then ask this one.":"Ask this first, then pause and listen.";
+
       }else{
         nextBox.querySelector("b").textContent="Discovery captured";
         nextBox.querySelector("span").textContent="All six answers are filled in.";
-        nextBox.querySelector("small").textContent="Summarize their goal and constraints, confirm you understood, then present the fit.";
+
       }
       const sections=[
-        "LEAD CONTEXT · INTERNAL",
-        document.getElementById("lead-brief").value.trim(),
-        "",
         "01 · OPENING",
         script.open(need).replace(/^(Hi|Hey),?\s*/i,(greeting)=>greeting.replace(/,?\s*$/,"")+" "+(document.getElementById("lead-name").value.trim()||"there")+", "),
         "",
         "IF THEY CONFIRM THEY ARE STILL LOOKING",
         "“Great, thanks. I'll ask a couple of things so I understand the project before I recommend anything.”",
         "",
-        "PAUSE AND ASK · START WITH THEIR PRIORITY",
-        "Ask one at a time. Let them finish; don't repeat something they've already told you.",
+        "DISCOVERY QUESTIONS",
         "• "+questions[0],
         "• "+questions[1],
         "",
@@ -507,7 +519,7 @@
         pitchFrames[selectedStyle]||pitchFrames["ZAQ 7-Step"],
         elevator,
         "",
-        "PAUSE AND ASK · UNDERSTAND THE PROJECT",
+        "PROJECT QUESTIONS",
         "• "+questions[2],
         "• "+questions[3],
         "• "+questions[4],
@@ -515,7 +527,7 @@
         "03 · QUALIFY THE FIT",
         qualify,
         "",
-        "PAUSE AND ASK · CHECK THE DETAILS",
+        "FINAL FIT QUESTIONS",
         "• "+questions[5],
         "• Is there an important requirement or constraint I haven't asked about?",
         "",
@@ -528,11 +540,11 @@
         "05 · PRESENT A FIT",
         script.present(profile),
         "",
-        "06 · CLOSE",
-        script.close,
+        "WHAT HAPPENS AFTER SIGN-UP",
+        serviceProcesses[service.value]||serviceProcesses["Other Services"],
         "",
-        "REP NOTE",
-        "Keep concise notes on the goal, current situation, impact, attempts, timing, and decision process. That way the lead won't have to start from scratch on a follow-up. Use real constraints and verified proof; give them room to decide."
+        "06 · CLOSE",
+        script.close
       ];
       generatedScript.value=sections.join("\n");
     }
