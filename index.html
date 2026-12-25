@@ -61,12 +61,12 @@
             <div class="field"><label for="service-select">SERVICE</label><select id="service-select" class="select"><option>Website Development</option><option>Grant Writing</option><option>SEO</option><option>Digital Marketing</option><option>Social Media Management</option><option>Branding and Logo Design</option><option>Graphic Design</option><option>WordPress</option><option>Custom Web Apps</option><option>CRM Setup</option><option>AI Solutions</option><option>Mobile App Development</option><option>Other Services</option></select></div>
             <div class="field"><label for="style-select">SALES FRAMEWORK</label><select id="style-select" class="select"><option>ZAQ 7-Step</option><option>Alex Hormozi · CLOSER</option><option>Grant Cardone · Sales Process</option><option>Jordan Belfort · Straight Line</option><option>Chris Voss · Tactical Empathy</option><option>Neil Rackham · SPIN</option><option>Jill Konrath · SNAP</option><option>Saad Sells · Call Style</option><option>Nicole Cruz · Call Style</option></select></div>
             </div>
-              <label class="field"><span>WHAT ARE THEY LOOKING FOR?</span><textarea id="lead-brief" class="lead-textarea" maxlength="2500" placeholder="Paste their Facebook post or write a quick note about what they need, their business, and any details they shared."></textarea></label>
+              <label class="field"><span>WHAT ARE THEY LOOKING FOR?</span><textarea id="lead-brief" class="lead-textarea" maxlength="2500" placeholder="Paste their post or write a short summary of what they need and the details they shared."></textarea></label>
             </div>
-            <div class="lead-prompt-actions"><button type="button" class="generate-prompt" id="build-prompt">Generate my script</button><span id="prompt-status" role="status" aria-live="polite">Generated locally. No lead details are sent.</span></div>
+            <div class="lead-prompt-actions"><button type="button" class="generate-prompt" id="build-prompt">Generate my script</button><span id="prompt-status" role="status" aria-live="polite">Lead details stay in this page.</span></div>
             <div class="prompt-output" id="prompt-output" hidden>
               <label for="generated-script">YOUR GENERATED SCRIPT</label>
-              <textarea id="generated-prompt" class="lead-textarea prompt-text" readonly aria-label="Generated prompt"></textarea>
+              <textarea id="generated-script" class="lead-textarea prompt-text" readonly aria-label="Generated script"></textarea>
               <div class="lead-prompt-actions"><button type="button" class="copy-prompt" id="copy-prompt">Copy script</button><span id="copy-status" role="status" aria-live="polite"></span></div>
             </div>
           </section>
@@ -370,7 +370,7 @@
         opener,
         "",
         "IF THEY SAY THEY ARE STILL LOOKING",
-        "“Thanks. I saw your post and wanted to understand what you need before I suggest anything.”",
+        "“Thanks. From what you shared, it sounds like: "+leadBrief.replace(/\\s+/g," ").slice(0,180)+(leadBrief.length>180?"…":"")+". Have I understood the main thing you're looking for?”",
         "",
         "02 · ELEVATOR PITCH",
         script.pitch(profile),
@@ -387,12 +387,12 @@
         "• "+questions[2],
         "• "+questions[3],
         "",
-        "04 · HANDLE AN OBJECTION",
-        script.objection,
-        "",
-        "PAUSE AND ASK · GO ONE LEVEL DEEPER",
+        "PAUSE AND ASK · IF YOU NEED MORE DETAIL",
         "• "+questions[4],
         "• "+questions[5],
+        "",
+        "04 · HANDLE AN OBJECTION",
+        script.objection,
         "",
         "05 · PRESENT A FIT",
         script.present(profile),
@@ -405,6 +405,7 @@
       ];
       generatedScript.value=sections.join("\n");
       scriptOutput.hidden=false;
+      document.getElementById("pitch-flow").style.display="none";
       status.textContent="Script generated locally. No lead details were sent.";
       document.getElementById("copy-status").textContent="";
       scriptOutput.scrollIntoView({behavior:"smooth",block:"nearest"});
@@ -414,7 +415,7 @@
       try{await navigator.clipboard.writeText(generatedScript.value);status.textContent="Script copied."}
       catch{generatedScript.focus();generatedScript.select();status.textContent="Select and copy the script."}
     });
-    function selectionChanged(){updatePitch();scriptOutput.hidden=true;document.getElementById("prompt-status").textContent="Selection changed. Generate a fresh script when ready."}
+    function selectionChanged(){updatePitch();scriptOutput.hidden=true;document.getElementById("pitch-flow").style.display="";document.getElementById("prompt-status").textContent="Selection changed. Generate a fresh script when ready."}
     service.addEventListener("change",selectionChanged);style.addEventListener("change",selectionChanged);updatePitch();
   </script>
 </body>
