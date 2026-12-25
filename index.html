@@ -137,6 +137,13 @@
     }));
     search.addEventListener("input",renderRebuttals);filter.addEventListener("change",renderRebuttals);renderRebuttals();
     const service=document.getElementById("service-select"),style=document.getElementById("style-select");
+    const facebookNeeds={
+      "Website Development":"help with a website","Grant Writing":"a grant writer","SEO":"SEO help",
+      "Digital Marketing":"digital marketing support","Social Media Management":"social media help",
+      "Branding and Logo Design":"branding or a logo","Graphic Design":"graphic design support",
+      "WordPress":"WordPress help","Custom Web Apps":"a custom web app","CRM Setup":"CRM setup",
+      "AI Solutions":"an AI solution","Mobile App Development":"a mobile app","Other Services":"help with a business service"
+    };
     const serviceProfiles={
       "Website Development":{pitch:"We design and build websites that help the right customers understand your offer and contact you.",q1:"When someone visits your website, what do you most want them to do?",q2:"Where does the current site make that harder than it should be?",scope:"a mobile-ready website with a clear page structure, focused service pages, and working contact forms"},
       "Grant Writing":{pitch:"We help organizations check grant fit and prepare clear, complete funding applications. No writer can guarantee an award.",q1:"Are you looking for a specific grant, or still deciding which funding opportunities fit?",q2:"What part takes the most work right now: eligibility, evidence, budget, or writing?",scope:"grant-fit research, an eligibility review, and a complete application package matched to the funder's requirements"},
@@ -184,29 +191,108 @@
       "Saad Sells · Call Style":[["Saad Sells channel","https://www.youtube.com/channel/UC9xRx7RSMKzso9q6rpUwT0w"],["Cold call example","https://www.youtube.com/watch?v=9tK5o2JMNHU"]],
       "Nicole Cruz · Call Style":[["Nicole Cruz profile","https://www.instagram.com/therealnicolecruz/"]]
     };
+    const scriptStyles={
+      "ZAQ 7-Step":{
+        stages:["Prepare","Introduction","Elevator pitch","Qualify","Handle objections","Present","Close"],
+        open:n=>"Hi, this is John Marshall with ZAQ Creative. I saw your Facebook post saying you're looking for "+n+". That's work we do, so I wanted to reach out. Are you still looking?",
+        pitch:p=>"We help with "+p.pitch.toLowerCase()+" I wanted to understand what you need most and see if we're a fit.",
+        qualify:p=>"What are you hoping to get from "+p.q1.toLowerCase()+" What have you tried so far? What would a good result look like? Who else will help make the decision?",
+        objection:"That makes sense. Which part are you weighing most: whether the service fits, what's included, timing, or cost? Thanks for telling me. I'll answer that directly and be clear about what we can and can't promise.",
+        present:p=>"From what you've told me, I'd start with "+p.scope+". I'll put the deliverables, timeline, and full fee in writing before any work begins. We can agree how to review progress. Does that sound like it addresses the need you described?",
+        close:"Would you like me to send the written scope and fee for you to review? If yes, I'll send it today and we can go through questions together. If no, that's completely fine; I won't keep chasing you."
+      },
+      "Alex Hormozi · CLOSER":{
+        stages:["Prepare","Clarify","Label","Overview","Explain the fit","Reinforce value","Next step"],
+        open:n=>"Hi, this is John Marshall from ZAQ Creative. I saw your Facebook post about looking for "+n+". What made you start looking now?",
+        pitch:p=>"We work on "+p.pitch.toLowerCase()+" Before I explain anything, can I ask what result would make this worthwhile for you?",
+        qualify:p=>"What would you most like "+p.q1.toLowerCase()+" What's happening today that makes that important? What have you already tried, and what would a useful outcome look like?",
+        objection:"Totally fair. It sounds like there's one part you want to get clear before deciding. Is it the fit, the process, the timing, or the investment? I'll explain that part plainly, including any limitation.",
+        present:p=>"Given what you said, the most direct starting point is "+p.scope+". That gives us a defined piece of work to review together. I'll put the scope, timing, and fee in writing; the business outcome itself isn't something I can guarantee. Would that solve the problem you described?",
+        close:"Does this feel like the right fit to review further? If yes, I'll send the written scope and fee today. If you want to pause or pass, just say so and I'll respect that."
+      },
+      "Grant Cardone · Sales Process":{
+        stages:["Prepare","Connect","Find the need","Present","Check fit","Resolve concern","Ask and confirm"],
+        open:n=>"Hey, John Marshall calling from ZAQ Creative. I saw your Facebook post saying you need "+n+". Are you still looking for someone?",
+        pitch:p=>"That's a service we provide: "+p.pitch.charAt(0).toLowerCase()+p.pitch.slice(1)+" What are you trying to get done first?",
+        qualify:p=>"What exactly do you need from "+p.q1.toLowerCase()+" When do you want to get started? What budget range have you set? Who signs off on the work?",
+        objection:"I hear you. What specifically would you need to see to feel comfortable moving ahead: a clearer scope, timing, examples, or the fee? I'll answer that point and then you can tell me whether it works.",
+        present:p=>"Here's what I'd propose: "+p.scope+". We agree the scope, timeline, and full fee in writing first. No hidden items and no promised results we can't control. Does that cover what you need?",
+        close:"If the scope and fee look right, shall I send the written proposal today? We can schedule a short review after you've seen it. If it isn't right, tell me and we'll leave it there."
+      },
+      "Jordan Belfort · Straight Line":{
+        stages:["Prepare","Build rapport","Establish the goal","Identify the gap","Address concern","Present the fit","Confirm next step"],
+        open:n=>"Hi, this is John Marshall with ZAQ Creative. I came across your Facebook post looking for "+n+". I thought I'd contact you directly. Is now an okay time to see if we may be a fit?",
+        pitch:p=>"We help with "+p.pitch.toLowerCase()+" Tell me what you're aiming to accomplish, and I'll keep this focused on that.",
+        qualify:p=>"What is the main outcome you want from "+p.q1.toLowerCase()+" What's stopping you getting there now? What matters most when choosing someone to do this?",
+        objection:"I understand. To make sure I address the real hesitation, is it confidence in the approach, whether the scope fits, timing, or cost? I'll be straight about the evidence and the limits.",
+        present:p=>"Based on your goal, the fit I'd suggest is "+p.scope+". The written plan will spell out exactly what's included, timing, and fee. We can judge the work against agreed milestones, not a guaranteed business result. Does that line up with what you're looking for?",
+        close:"Do you feel clear enough about the fit to review a written proposal? If yes, I'll send the scope and fee today. If something still doesn't fit, tell me what it is; there is no need to force a decision."
+      },
+      "Chris Voss · Tactical Empathy":{
+        stages:["Prepare","Open","Listen and label","Calibrated questions","Explore concern","Summarize and propose","Agree next step"],
+        open:n=>"Hi, John Marshall here with ZAQ Creative. I saw your Facebook post about needing "+n+". It sounds like you're looking for the right help. Are you open to telling me a little about what you need?",
+        pitch:p=>"We work on "+p.pitch.toLowerCase()+" I don't want to assume that's exactly what you need; what would be most useful to sort out first?",
+        qualify:p=>"It sounds like "+p.q1.toLowerCase()+" What makes that difficult right now? What would a better situation look like? What should I understand about the way you need this handled?",
+        objection:"It sounds like something about the offer doesn't feel settled. What part gives you the most pause? Let me make sure I understand: you're concerned about that before committing. Is that right?",
+        present:p=>"Let me check I've got it: you need a practical way to address this. A possible first step is "+p.scope+". I'll send the scope, timing, and fee in writing, and you can tell me what I've missed. What would you change?",
+        close:"What would be a sensible next step from your side? I can send the written scope and fee today, or we can stop here if it's not useful. Which would you prefer?"
+      },
+      "Neil Rackham · SPIN":{
+        stages:["Prepare","Situation","Problem","Implication","Need-payoff","Present the fit","Agree next step"],
+        open:n=>"Hi, this is John Marshall at ZAQ Creative. I saw your Facebook post looking for "+n+". What prompted you to look for help at this point?",
+        pitch:p=>"We provide "+p.pitch.toLowerCase()+" I'd like to understand your current setup before suggesting anything.",
+        qualify:p=>"How are you handling this today? "+p.q1+" What problem is that causing? If it stays the same, what does it affect? If you could fix it, what would improve for you?",
+        objection:"That's useful to know. What information would help you judge this properly? Is the open question about the service fit, how the work is done, the timing, or the fee?",
+        present:p=>"You said the main issue is this: "+p.q2+" A possible response is "+p.scope+". That would be scoped and priced in writing, with progress measures agreed in advance. Would that help with the problem you described?",
+        close:"Would you like to review a written scope and fee? If yes, I'll send it today. After you've read it, we can decide together whether it addresses the need."
+      },
+      "Jill Konrath · SNAP":{
+        stages:["Prepare","Open simply","Be relevant","Align priorities","Clarify concern","Offer a simple fit","Easy next step"],
+        open:n=>"Hi, John Marshall with ZAQ Creative. I saw your Facebook post for "+n+". Quick check: are you still looking?",
+        pitch:p=>"We help with "+p.pitch.toLowerCase()+" If you're still looking, I can ask two quick questions and tell you whether our service is relevant.",
+        qualify:p=>"What matters most about "+p.q1.toLowerCase()+" What's the biggest issue with the current approach? What would make this worth your time?",
+        objection:"Fair enough. What's the one thing that needs to be clearer before you can decide: fit, timing, scope, or fee? I'll keep the answer direct.",
+        present:p=>"The simple option I'd suggest is "+p.scope+". I'll send the exact scope, timing, and fee in writing, so you can quickly check whether it fits. No outcome guarantee. Is that relevant to what you need?",
+        close:"Want me to send the short written scope and fee today? You can review it and decide without a follow-up commitment. If not, no problem."
+      },
+      "Saad Sells · Call Style":{
+        stages:["Prepare","Permission opener","Reason for call","Focused discovery","Handle the concern","Relevant offer","Book next step"],
+        open:n=>"Hey, this is John Marshall from ZAQ Creative. I saw your Facebook post looking for "+n+". Just checking, are you still looking?",
+        pitch:p=>"We do "+p.pitch.toLowerCase()+" What are you trying to get sorted first?",
+        qualify:p=>"What's the main thing you need from this? "+p.q1+" What have you already tried? What's your timing?",
+        objection:"Got you. What's the one thing holding you back right now: not sure it's the right fit, the timing, or the price? I'll give you a straight answer.",
+        present:p=>"From what you've said, I'd start with "+p.scope+". I'll send the exact deliverables, timing, and fee in writing. Does that cover the main thing you need?",
+        close:"Should I send that scope and fee over today? If it looks right, we can book the next step. If not, just let me know and I'll close the loop."
+      },
+      "Nicole Cruz · Call Style":{
+        stages:["Prepare","Warm opening","Reason for reaching out","Understand the need","Respond with care","Present a fit","Close clearly"],
+        open:n=>"Hi, this is John Marshall with ZAQ Creative. I saw your Facebook post saying you were looking for "+n+, " and wanted to reach out personally. Are you still looking for help?",
+        pitch:p=>"We support businesses with "+p.pitch.toLowerCase()+" What are you hoping the right person or service will take off your plate?",
+        qualify:p=>"Tell me a little about what you need. "+p.q1+" What has been the hardest part so far? What would make you feel good about the decision?",
+        objection:"I understand, and thanks for saying it. What part would you like to feel clearer about before deciding? I can walk through that honestly.",
+        present:p=>"Based on what you've told me, "+p.scope+" sounds like a sensible place to start. I'll put the scope, timeline, and fee in writing so you can check it. How does that sound?",
+        close:"Would you like me to send the written details today? Take a look, and if it feels right we can talk through the next step. If it doesn't, that's okay too."
+      }
+    };
     function updatePitch(){
       const profile=serviceProfiles[service.value]||serviceProfiles["Other Services"];
+      const n=facebookNeeds[service.value]||facebookNeeds["Other Services"];
       const selectedStyle=document.getElementById("style-select").value;
-      const opening="Hi, this is Taha from ZAQ Creative. Have I caught you with 30 seconds for a quick reason for my call?";
-      const elevator="We work with businesses on "+service.value+". "+profile.pitch+" I wanted to ask how you're handling this today.";
-      const discovery="“"+profile.q1+"” Then: “"+profile.q2+"” “What would a good result look like to you?” and “Who else will be part of choosing a provider?”";
-      const concern="“I understand. So I answer the right thing, what is your main concern: fit, scope, timing, or cost?” After they answer: “Thanks for explaining. I’ll be direct about what we can do, what we can’t promise, and what it would cost before you decide.”";
-      const presentation="“Based on what you told me, I’d recommend "+profile.scope+". Before any work starts, you’ll have the deliverables, timeline, and full fee in writing. We’ll also agree how to review progress. We don’t guarantee funding, rankings, leads, or revenue.” Then ask: “Does that scope address what you described?”";
-      const close="“Would you like me to send the written scope and fee so you can review it?” If yes: “Great. I’ll send it today, and we can set a time to go through any questions.” If no: “No problem. Thanks for being clear; I won’t keep chasing you.”";
-      const prep="Review the prospect’s public business information, choose one relevant service, and be ready to explain the scope and fee honestly. Do not invent a problem or claim.";
+      const script=scriptStyles[selectedStyle]||scriptStyles["ZAQ 7-Step"];
+      const prep="Review the prospect's Facebook post and business page, identify exactly what they asked for, and check that the service you offer matches. Have your real scope and fee ready. Do not claim you saw details that were not in the post.";
       const lines=[
-        ["01 · PREPARATION","Preparation",prep],
-        ["02 · OPENING","Introduction","Say: "+opening],
-        ["03 · ELEVATOR PITCH","Elevator pitch","Say: "+elevator],
-        ["04 · QUALIFY","Qualifying","Say: "+discovery],
-        ["05 · HANDLE OBJECTIONS","Handle objections","Say: "+concern],
-        ["06 · PRESENT","Presentation","Say: "+presentation],
-        ["07 · CLOSE","Close the deal","Say: "+close]
+        ["01 · "+script.stages[0],"Preparation",prep],
+        ["02 · "+script.stages[1],"Introduction",script.open(n)],
+        ["03 · "+script.stages[2],"Elevator pitch",script.pitch(profile)],
+        ["04 · "+script.stages[3],"Qualifying",script.qualify(profile)],
+        ["05 · "+script.stages[4],"Handle objections",script.objection],
+        ["06 · "+script.stages[5],"Presentation",script.present(profile)],
+        ["07 · "+script.stages[6],"Close the deal",script.close]
       ];
       document.getElementById("flow-title").textContent=service.value+" · "+selectedStyle;
       const stages=document.getElementById("pitch-stages");stages.innerHTML="";
       lines.forEach(([step,title,copy])=>{const article=document.createElement("article");article.className="stage";article.innerHTML="<small></small><strong></strong><p></p>";article.querySelector("small").textContent=step;article.querySelector("strong").textContent=title;article.querySelector("p").textContent=copy;stages.appendChild(article)});
-      document.getElementById("pitch-note").textContent=frameworkNotes[selectedStyle]+" This is a complete starting script. Pause to listen and answer the prospect’s actual words; don’t read through their response.";
+      document.getElementById("pitch-note").textContent=frameworkNotes[selectedStyle]+" This call begins from a specific Facebook post, so it is a response to expressed interest, not a random cold call. Pause to listen and answer what the person actually says.";
       const links=document.getElementById("source-links");links.innerHTML="";
       (sources[selectedStyle]||[]).forEach(([label,url])=>{const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;links.appendChild(a)});
     }
