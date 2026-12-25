@@ -61,6 +61,13 @@
             <div class="stages" id="pitch-stages"></div>
             <div class="pitch-note" id="pitch-note"></div>
             <div class="source-links" id="source-links"></div>
+            <section class="psychology" aria-label="Ethical persuasion principles"><h3>Five psychology principles, used honestly</h3><div class="psych-grid">
+              <article><b>1 · Relevance</b><span>Use their words and priorities, not a canned pain point.</span></article>
+              <article><b>2 · Curiosity</b><span>Ask one clear question; let them explain before you recommend.</span></article>
+              <article><b>3 · Proof</b><span>Use a specific example or number only when you can verify it.</span></article>
+              <article><b>4 · Real cost</b><span>Discuss the cost of delay only when it is concrete and agreed by them.</span></article>
+              <article><b>5 · Easy next step</b><span>Offer one low-friction next step and let them choose or decline.</span></article>
+            </div></section>
           </div>
         </div>
       </div>
@@ -177,24 +184,37 @@
       "Saad Sells · Call Style":[["Saad Sells channel","https://www.youtube.com/channel/UC9xRx7RSMKzso9q6rpUwT0w"],["Cold call example","https://www.youtube.com/watch?v=9tK5o2JMNHU"]],
       "Nicole Cruz · Call Style":[["Nicole Cruz profile","https://www.instagram.com/therealnicolecruz/"]]
     };
+    const styleLines={
+      "ZAQ 7-Step":["Use the prospect's company and one verified observation.","Ask permission, then state your reason in one sentence.","Name the outcome and service in plain language.","Ask about goal, current process, blocker, decision process, and timing.","Acknowledge the concern, clarify it, answer only that point, then check.","Tie the proposed scope to what they told you; state limits and measures.","Ask for a clear next step and give them room to decide."],
+      "Alex Hormozi · CLOSER":["Pick one likely problem and a verified proof point.","Clarify what prompted the conversation and what they want instead.","Describe the desired outcome in the prospect's terms.","Label the gap, ask what they have tried, and clarify what a good result means.","Find the real uncertainty; explain the mechanism and trade-offs plainly.","Show how the scope moves them toward the outcome, without guaranteeing it.","Reinforce fit, then ask whether they want to proceed or review a concern."],
+      "Grant Cardone · Sales Process":["Review their business and prepare one relevant opening.","Connect, confirm time, and establish why the call is useful.","Give a confident, brief service-to-outcome statement.","Find need, urgency, decision-maker, budget range, and timing without pressure.","Isolate the concern, answer it directly, and confirm whether it is resolved.","Present a specific scope, fee, timeline, and next action.","Ask directly for the next step; confirm details and follow-up ownership."],
+      "Jordan Belfort · Straight Line":["Prepare one outcome, one verified proof point, and a clear call goal.","Build rapport briefly and get agreement to have a focused conversation.","State who you help, the service, and the practical outcome.","Identify current state, desired state, gap, and what would make a solution credible.","Stay on the point: “What part feels uncertain?” Then address that point clearly.","Connect each deliverable to their stated gap; confirm scope, timeline, and evidence.","Check whether the fit is clear, invite remaining concerns, and ask for the agreed next step."],
+      "Chris Voss · Tactical Empathy":["Prepare open questions and listen for constraints.","Use a calm permission opener and let them set context.","State the reason for the call without a hard claim.","Ask what is difficult, reflect their wording, and summarize the situation.","Label the concern gently, then ask what you may be missing.","Offer a scoped option and invite them to correct your understanding.","Ask what a workable next step would look like; accept a no."],
+      "Neil Rackham · SPIN":["Prepare situation questions tied to this service.","Ask for brief context about their current setup.","Connect the service to a specific business outcome.","Ask situation, problem, implication, and need-payoff questions in that order.","Explore the specific risk or requirement behind the objection.","Let them describe the value of solving the stated problem, then map scope to it.","Confirm their preferred next step based on the value they identified."],
+      "Jill Konrath · SNAP":["Prepare a short, relevant point they can verify quickly.","Ask permission for a brief, focused question.","Make the value simple and immediately relevant.","Ask only the questions needed to see if this belongs on their priority list.","Answer in plain language and remove unnecessary complexity.","Offer the smallest useful scope with clear inclusions and measures.","Ask for one simple next step, with an easy way to defer."],
+      "Saad Sells · Call Style":["Review one relevant detail and prepare a concise reason for calling.","Ask permission for a quick question.","Give a short, direct reason the service may be relevant.","Ask one pointed question, then listen and follow their answer.","Acknowledge the objection and ask one clean clarifying question.","State the relevant scope and what it does not promise.","Ask for a specific next step and confirm the time."],
+      "Nicole Cruz · Call Style":["Prepare a warm opener and one useful question.","Introduce yourself naturally and ask if now works.","Explain the service outcome without a long company story.","Ask about the goal, what has been tried, and what matters most.","Respond calmly, clarify what is behind the concern, and answer that point.","Recommend only the part that fits their stated need.","Offer a clear next step and let them choose."]
+    };
     function updatePitch(){
       const [goal,discovery,deliverable]=serviceProfiles[service.value]||serviceProfiles["Other Services"];
-      const names=profiles[style.value]||profiles["ZAQ 7-Step"];
+      const style=style.value;
+      const guidance=styleLines[style]||styleLines["ZAQ 7-Step"];
+      const question=discovery.charAt(0).toUpperCase()+discovery.slice(1);
       const lines=[
-        ["01 · "+names[0],"Preparation","Set one call goal: learn whether "+goal+" is a fit. Have one relevant proof point ready; only use a result you can verify."],
-        ["02 · "+names[1],"Introduction","“Hi, I'm [name] with ZAQ Creative. Did I catch you at an okay time for one quick question?”"],
-        ["03 · "+names[2],"Elevator pitch","“We help businesses with "+goal+". I wanted to learn how you're handling that today.”"],
-        ["04 · "+names[3],"Qualifying","“What matters most right now: "+discovery+"?” Then ask: “What have you tried, and what would success look like?”"],
-        ["05 · "+names[4],"Handle objections","“Fair question. What is the main part you want to be sure about?” Listen, answer that point plainly, and check whether it helped."],
-        ["06 · "+names[5],"Presentation","“Based on what you said, I'd suggest "+deliverable+". That would cover [scope] and exclude [out of scope].”"],
-        ["07 · "+(names[6]||"Close"),"Close the deal","“Does that sound like the right next step? If yes, let's confirm the scope, decision-makers, and a start date. If not, what should we adjust?”"]
+        ["01 · PREPARATION","Preparation",guidance[0]+" Call goal: find out whether "+goal+" is relevant. Note: [one verified detail about their business]."],
+        ["02 · OPENING","Introduction","“Hi [name], I'm [your name] with ZAQ Creative. Is now okay for a 30-second reason for my call?” "+guidance[1]],
+        ["03 · ELEVATOR PITCH","Elevator pitch","“We help businesses with "+goal+". I noticed [specific, verified observation]. How are you handling that today?” "+guidance[2]],
+        ["04 · QUALIFY","Qualifying","“What matters most right now around "+question+"?” Then: “What is getting in the way?” and “Who besides you will weigh in?” "+guidance[3]],
+        ["05 · HANDLE OBJECTIONS","Handle objections","“That makes sense. What is the main thing you need to feel clear about?” Pause. Answer that point with a fact, scope detail, or honest limitation. Then ask: “Did that address it, or is there another concern?” "+guidance[4]],
+        ["06 · PRESENT","Presentation","“Based on what you told me about [their goal/blocker], I'd suggest "+deliverable+". The scope would include [specific deliverables], take [realistic timeline], and cost [fee]. It would not guarantee [outcome]. We'd track [agreed measure]. Does that match what you had in mind?” "+guidance[5]],
+        ["07 · CLOSE","Close the deal","“Would you like me to [prepare the proposal / schedule the review / start the agreed scope]?” If yes: “Let's confirm [scope], [decision-makers], and [date].” If not: “What would you change, or would you rather leave it here?” "+guidance[6]]
       ];
-      document.getElementById("flow-title").textContent=service.value+" · "+style.value;
+      document.getElementById("flow-title").textContent=service.value+" · "+style;
       const stages=document.getElementById("pitch-stages");stages.innerHTML="";
       lines.forEach(([step,title,copy])=>{const article=document.createElement("article");article.className="stage";article.innerHTML="<small></small><strong></strong><p></p>";article.querySelector("small").textContent=step;article.querySelector("strong").textContent=title;article.querySelector("p").textContent=copy;stages.appendChild(article)});
-      document.getElementById("pitch-note").textContent=frameworkNotes[style.value]+" Replace bracketed details with confirmed facts. Never promise funding, rankings, leads, or revenue without evidence.";
+      document.getElementById("pitch-note").textContent=frameworkNotes[style]+" Replace bracketed details with confirmed facts. The structure guides the call; it cannot guarantee a close.";
       const links=document.getElementById("source-links");links.innerHTML="";
-      (sources[style.value]||[]).forEach(([label,url])=>{const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;links.appendChild(a)});
+      (sources[style]||[]).forEach(([label,url])=>{const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;links.appendChild(a)});
     }
     service.addEventListener("change",updatePitch);style.addEventListener("change",updatePitch);updatePitch();
   </script>
