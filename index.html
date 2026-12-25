@@ -479,6 +479,21 @@
       const context=details.length?details.join("; "):"the goal and constraints we discussed";
       return "“From what you've told me, "+context+". I'd shape "+profile.scope+" around those details, agree the deliverables and measures with you, and keep the first phase focused on the need you described. Does that sound like the right direction?”";
     }
+    const summaryLabels={
+      "Website Development":["site goal","target customer","visitor action","launch pages","current blocker","content approval"],
+      "Grant Writing":["funding type","applicant type","grant opportunity","deadline","eligibility or materials","supporting documents"],
+      "SEO":["search focus","current discovery channel","pages already drawing visitors","visitor action","work tried so far","success measure"],
+      "Digital Marketing":["target audience","offer","current lead source","post-click path","tracking method","test budget and timing"],
+      "Social Media Management":["priority platforms","target audience","desired audience action","approval rhythm","content performance","available brand assets"],
+      "Branding and Logo Design":["target audience","brand impression","identity use cases","current identity gap","existing brand elements","approvers"],
+      "Graphic Design":["needed asset","placement and action","target audience","brand guidelines and copy","deadline and formats","final approver"],
+      "WordPress":["visitor task","current site issue","pages and integrations","hosting and content","site owner","launch timing"],
+      "Custom Web Apps":["users","main task","current process","workflow friction","required integrations","first-release scope"],
+      "CRM Setup":["lead sources","pipeline process","follow-up gap","reporting needs","connected tools","CRM owner"],
+      "AI Solutions":["repeated task","inputs and outputs","task frequency","unacceptable errors","human review","pilot success measure"],
+      "Mobile App Development":["target users","main user task","platforms","required integrations","version-one scope","value measure"],
+      "Other Services":["goal","current situation","what has been tried","main obstacle","desired result","decision participants"]
+    };
     function renderScript(answers){
       const profile=serviceProfiles[service.value]||serviceProfiles["Other Services"];
       const questions=serviceQuestions[service.value]||serviceQuestions["Other Services"];
@@ -488,6 +503,11 @@
       const personal=personalIntros[service.value]||personalIntros["Other Services"];
       const qualify=qualificationPrompts[selectedStyle]||qualificationPrompts["ZAQ 7-Step"];
       const elevator=buildElevator(profile,answers);
+      const labelSet=summaryLabels[service.value]||summaryLabels["Other Services"];
+      const captured=answers.map((answer,index)=>answer.trim()?labelSet[index]+": "+answer.trim():"").filter(Boolean);
+      const mirrorBack=captured.length
+        ?"“Let me make sure I captured this correctly: "+captured.join("; ")+". Have I got that right? What important detail did I miss?”"
+        :"“Let me make sure I understand the goal, the current situation, and the timing. Have I got that right? What important detail did I miss?”";
       const nextIndex=answers.findIndex(answer=>!answer.trim());
       const nextBox=document.getElementById("next-question");
       const lastAnswered=answers.reduce((found,answer,index)=>answer.trim()?index:found,-1);
@@ -532,7 +552,10 @@
         "• Is there an important requirement or constraint I haven't asked about?",
         "",
         "MIRROR BACK BEFORE YOU RECOMMEND",
-        "Use their exact words to recap the goal, current challenge, and timing. Then ask: “Have I got that right? What did I miss?”",
+        mirrorBack,
+        "",
+        "HOW WE WORK",
+        serviceProcesses[service.value]||serviceProcesses["Other Services"],
         "",
         "04 · HANDLE AN OBJECTION",
         script.objection,
@@ -540,11 +563,12 @@
         "05 · PRESENT A FIT",
         script.present(profile),
         "",
-        "WHAT HAPPENS AFTER SIGN-UP",
-        serviceProcesses[service.value]||serviceProcesses["Other Services"],
+        "PRICING AND PACKAGE",
+        "“Do you have a budget range in mind? Before you decide, I'll confirm the right package, exactly what's included, and any add-ons so you have the full price.”",
         "",
         "06 · CLOSE",
-        script.close
+        script.close,
+        "If the client is ready to move forward on this call, ask: “Great. What's the best email to send the written proposal and sign-up questionnaire to?”"
       ];
       generatedScript.value=sections.join("\n");
     }
