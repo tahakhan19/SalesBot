@@ -422,6 +422,38 @@
         const action=a[3]||"the action you want visitors to take";
         return "“From what you've told me, the search focus is "+focus+". Today, "+current+", and "+pages+". We'd review the relevant pages and technical basics, then prioritize changes that help the right visitor take "+action+". We can track progress, but we wouldn't promise a specific ranking. Is that a useful direction?”";
       }
+      if(service.value==="Social Media Management"){
+        const platforms=a[0]||"the platforms that matter most";const audience=a[1]||"the audience you want to reach";const action=a[2]||"the next step you want people to take";const approval=a[3]||"a clear review and approval rhythm";const best=a[4]||"the content that has worked best so far";const assets=a[5]||"the assets you already have";
+        return "“So the content should reach "+audience+" on "+platforms+" and make it clear how to "+action+". You already have "+best+" and "+assets+" to build from. We'd shape a practical calendar and production process around "+approval+", then review which posts lead to useful actions. Does that match the support you want?”";
+      }
+      if(service.value==="Branding and Logo Design"){
+        const audience=a[0]||"the customers you want to connect with";const impression=a[1]||"the first impression you want to make";const use=a[2]||"the places your identity needs to work";const problem=a[3]||"what is missing in the current identity";const keep=a[4]||"any brand elements you need to keep";const approver=a[5]||"the people who will review the direction";
+        return "“The brand needs to connect with "+audience+", communicate "+impression+", and work across "+use+". We would start by setting the direction, account for "+problem+", keep "+keep+" where it still fits, and make review clear for "+approver+". The aim is a useful identity system, not just a logo file. Is that the right scope?”";
+      }
+      if(service.value==="Graphic Design"){
+        const asset=a[0]||"the first design asset you need";const place=a[1]||"where customers will see it";const audience=a[2]||"the audience it needs to reach";const guidelines=a[3]||"your existing brand guidelines and copy";const deadline=a[4]||"the deadline and formats you need";const approver=a[5]||"the person giving final approval";
+        return "“We'd design "+asset+" for "+place+", with "+audience+" in mind. We'd use "+guidelines+", then confirm "+deadline+" and the review from "+approver+" before production. That way the first draft is built for its actual use. Does that fit?”";
+      }
+      if(service.value==="WordPress"){
+        const action=a[0]||"the main action visitors need to take";const blocker=a[1]||"the current update or maintenance issue";const pages=a[2]||"the essential pages and integrations";const assets=a[3]||"the hosting, domain, and content you have";const owner=a[4]||"the person maintaining it after launch";const date=a[5]||"the launch timing";
+        return "“The WordPress site needs to help visitors "+action+" and resolve "+blocker+". We'd confirm "+pages+", check "+assets+", and make sure "+owner+" can manage it after launch. We'd plan against "+date+" and include a clear handover. Does that address the gap?”";
+      }
+      if(service.value==="Custom Web Apps"){
+        const users=a[0]||"the people who will use the app";const task=a[1]||"the main task they need to finish";const process=a[2]||"how the task works today";const friction=a[3]||"where errors or delays happen";const systems=a[4]||"the systems the app must connect to";const scope=a[5]||"what belongs in the first release";
+        return "“The app should let "+users+" "+task+". Today the process is "+process+", with "+friction+". We'd define "+systems+" and keep the first release focused on "+scope+". Then we can agree milestones before building. Is that a useful first version?”";
+      }
+      if(service.value==="CRM Setup"){
+        const sources=a[0]||"your current lead sources";const pipeline=a[1]||"how leads move through the pipeline";const gap=a[2]||"where follow-ups or handoffs get missed";const reports=a[3]||"the reports you need";const tools=a[4]||"the tools to connect";const owner=a[5]||"the person who will own the process";
+        return "“We'd set up the CRM around "+sources+" and "+pipeline+", with a clear fix for "+gap+". We'd include "+reports+", connect "+tools+", and make sure "+owner+" can keep the process current. That gives the team a usable workflow rather than just another database. Does that solve the main issue?”";
+      }
+      if(service.value==="AI Solutions"){
+        const task=a[0]||"the repetitive task";const io=a[1]||"the inputs and expected output";const frequency=a[2]||"how often it happens";const risk=a[3]||"the errors that would matter";const review=a[4]||"the human review point";const measure=a[5]||"the success measure for a pilot";
+        return "“A sensible AI pilot would focus on "+task+", using "+io+". Since it happens "+frequency+", we'd first test whether it saves time without creating "+risk+". We'd include "+review+" and measure "+measure+" before considering a wider rollout. No hands-off automation until the checks prove it is reliable. Does that feel like a safe first step?”";
+      }
+      if(service.value==="Mobile App Development"){
+        const users=a[0]||"the people using the app";const task=a[1]||"the main user task";const platforms=a[2]||"the platforms for the first release";const systems=a[3]||"the required integrations";const scope=a[4]||"the essential version-one features";const measure=a[5]||"how users will show the app is useful";
+        return "“The first version should let "+users+" "+task+" on "+platforms+". We'd confirm "+systems+", keep version one to "+scope+", and track "+measure+". That gives us a focused release to validate before adding more features. Does that match your priority?”";
+      }
       const details=a.filter(Boolean);
       const context=details.length?details.join("; "):"the goal and constraints we discussed";
       return "“From what you've told me, "+context+". I'd shape "+profile.scope+" around those details, agree the deliverables and measures with you, and keep the first phase focused on the need you described. Does that sound like the right direction?”";
