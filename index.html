@@ -197,8 +197,8 @@
     };
     function updatePitch(){
       const [goal,discovery,deliverable]=serviceProfiles[service.value]||serviceProfiles["Other Services"];
-      const style=style.value;
-      const guidance=styleLines[style]||styleLines["ZAQ 7-Step"];
+      const selectedStyle=document.getElementById("style-select").value;
+      const guidance=styleLines[selectedStyle]||styleLines["ZAQ 7-Step"];
       const question=discovery.charAt(0).toUpperCase()+discovery.slice(1);
       const lines=[
         ["01 · PREPARATION","Preparation",guidance[0]+" Call goal: find out whether "+goal+" is relevant. Note: [one verified detail about their business]."],
@@ -209,12 +209,12 @@
         ["06 · PRESENT","Presentation","“Based on what you told me about [their goal/blocker], I'd suggest "+deliverable+". The scope would include [specific deliverables], take [realistic timeline], and cost [fee]. It would not guarantee [outcome]. We'd track [agreed measure]. Does that match what you had in mind?” "+guidance[5]],
         ["07 · CLOSE","Close the deal","“Would you like me to [prepare the proposal / schedule the review / start the agreed scope]?” If yes: “Let's confirm [scope], [decision-makers], and [date].” If not: “What would you change, or would you rather leave it here?” "+guidance[6]]
       ];
-      document.getElementById("flow-title").textContent=service.value+" · "+style;
+      document.getElementById("flow-title").textContent=service.value+" · "+selectedStyle;
       const stages=document.getElementById("pitch-stages");stages.innerHTML="";
       lines.forEach(([step,title,copy])=>{const article=document.createElement("article");article.className="stage";article.innerHTML="<small></small><strong></strong><p></p>";article.querySelector("small").textContent=step;article.querySelector("strong").textContent=title;article.querySelector("p").textContent=copy;stages.appendChild(article)});
-      document.getElementById("pitch-note").textContent=frameworkNotes[style]+" Replace bracketed details with confirmed facts. The structure guides the call; it cannot guarantee a close.";
+      document.getElementById("pitch-note").textContent=frameworkNotes[selectedStyle]+" Replace bracketed details with confirmed facts. The structure guides the call; it cannot guarantee a close.";
       const links=document.getElementById("source-links");links.innerHTML="";
-      (sources[style]||[]).forEach(([label,url])=>{const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;links.appendChild(a)});
+      (sources[selectedStyle]||[]).forEach(([label,url])=>{const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;links.appendChild(a)});
     }
     service.addEventListener("change",updatePitch);style.addEventListener("change",updatePitch);updatePitch();
   </script>
