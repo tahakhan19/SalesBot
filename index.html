@@ -21,7 +21,7 @@
     .empty-results{display:none;grid-column:1/-1;padding:28px 15px;text-align:center;color:#8a95a4;font-size:10px}
     .pitch-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 19px 16px}.field label{display:block;margin:0 0 6px;color:#798599;font-size:9px;font-weight:650}.field .select{height:39px;font-size:10px}
     .pitch-empty{margin:0 19px 19px;padding:19px;border:1px dashed #dce4eb;border-radius:13px;background:#fbfcfe;display:flex;align-items:flex-start;gap:12px}.pitch-icon{height:34px;width:34px;flex:0 0 34px;display:grid;place-items:center;color:#5876ca;background:var(--blue-pale);border-radius:10px}.pitch-icon svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.pitch-empty strong{display:block;color:#45536a;font-size:10px}.pitch-empty p{margin:4px 0 0;color:#909baa;font-size:9px;line-height:1.55}
-    .flow{display:none;margin:0 19px 19px}.flow.show{display:block}.flow-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.flow-top strong{font-size:10px;color:#46546a}.saved-tag{font-size:8px;color:var(--sage-ink);background:var(--sage-pale);border-radius:999px;padding:4px 8px}.stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stage{padding:14px;border:1px solid #e4eaf0;border-radius:13px;background:linear-gradient(150deg,#fff,#fafbfd)}.stage small{color:#7588bd;font-size:9px;font-weight:750;text-transform:uppercase;letter-spacing:.8px}.stage strong{display:block;color:#30415a;font-size:12px;margin-top:5px}.stage p{color:#526176;font-size:12px;line-height:1.5;margin:7px 0 0}.source-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.source-links a{color:#536daf;background:#f2f5fc;border:1px solid #e3e9f5;border-radius:9px;padding:7px 10px;text-decoration:none;font-size:10px;font-weight:650}.source-links a:hover{background:#e9eefb}.pitch-note{padding:10px 12px;margin:12px 0 0;border-radius:10px;background:#f7f8fa;color:#738096;font-size:10px;line-height:1.5}
+    .flow{display:none;margin:0 19px 19px}.flow.show{display:block}.flow-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.flow-top strong{font-size:10px;color:#46546a}.saved-tag{font-size:8px;color:var(--sage-ink);background:var(--sage-pale);border-radius:999px;padding:4px 8px}.stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stage{padding:14px;border:1px solid #e4eaf0;border-radius:13px;background:linear-gradient(150deg,#fff,#fafbfd)}.stage small{color:#7588bd;font-size:9px;font-weight:750;text-transform:uppercase;letter-spacing:.8px}.stage strong{display:block;color:#30415a;font-size:12px;margin-top:5px}.stage p{color:#526176;font-size:12px;line-height:1.5;margin:7px 0 0}.stage.questions{border-color:#dce6f4;background:linear-gradient(145deg,#f8faff,#f3f6fc)}.stage.questions ol{margin:9px 0 0;padding-left:20px}.stage.questions li{padding:3px 0 3px 2px;color:#3f5068;font-size:12px;line-height:1.45}.stage.questions li+li{margin-top:3px}.source-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.source-links a{color:#536daf;background:#f2f5fc;border:1px solid #e3e9f5;border-radius:9px;padding:7px 10px;text-decoration:none;font-size:10px;font-weight:650}.source-links a:hover{background:#e9eefb}.pitch-note{padding:10px 12px;margin:12px 0 0;border-radius:10px;background:#f7f8fa;color:#738096;font-size:10px;line-height:1.5}
     .footnote{margin-top:13px;text-align:center;color:#a2abb7;font-size:9px}
     @media(max-width:650px){.page{padding:0 15px 28px}.top{height:58px}.intro{padding:25px 0 18px}.intro h1{font-size:25px}.tabs-wrap{max-width:none}.content{margin-top:13px}.panel-head{padding:15px 14px 12px}.tools{padding:0 14px 12px;flex-direction:column}.objections{grid-template-columns:1fr;padding:0 14px 14px}.pitch-controls{padding:0 14px 13px;grid-template-columns:1fr}.pitch-empty,.flow{margin-right:14px;margin-left:14px}.pitch-empty{margin-bottom:14px}.stages{grid-template-columns:1fr 1fr}}
     @media(max-width:380px){.stage{padding:9px}.tab{font-size:10px;gap:6px}.tab svg{width:14px;height:14px}}
@@ -191,6 +191,32 @@
       "Saad Sells · Call Style":[["Saad Sells channel","https://www.youtube.com/channel/UC9xRx7RSMKzso9q6rpUwT0w"],["Cold call example","https://www.youtube.com/watch?v=9tK5o2JMNHU"]],
       "Nicole Cruz · Call Style":[["Nicole Cruz profile","https://www.instagram.com/therealnicolecruz/"]]
     };
+    const serviceQuestions={
+      "Website Development":["What is the main job the website needs to do: generate enquiries, sell, book appointments, or explain your service?","Who is the main customer the site needs to speak to?","What do visitors currently do when they land on your site?","Which pages or features are must-haves for launch?","What is stopping the current site from doing that job?","Who will provide and approve the content?"],
+      "Grant Writing":["What kind of funding are you looking for: foundation, government, corporate, or another source?","What type of organization would be applying: nonprofit, business, school, or another entity?","Do you already have a specific grant opportunity in mind?","What are the grant amount and application deadline?","If you're a U.S. nonprofit, do you have 501(c)(3) status, or would you apply through a fiscal sponsor?","What materials do you already have ready, such as a program plan, budget, outcomes, or financial statements?"],
+      "SEO":["Which service and location should bring you more search enquiries?","How do people usually find you today?","Which search terms or pages already bring visitors?","Are visitors taking the action you want when they reach the site?","What SEO work has already been tried?","How will you measure a useful improvement: qualified enquiries, calls, bookings, or something else?"],
+      "Digital Marketing":["Who is the customer you most want to reach?","Which offer or service do you want the campaign to promote?","Where do your best enquiries come from today?","What happens after someone clicks or submits an enquiry?","How are you tracking qualified leads and sales now?","What budget and timing are you comfortable testing, if the plan makes sense?"],
+      "Social Media Management":["Which platforms are bringing the right people to you now?","Who do you want your posts to speak to?","What should a customer do after seeing your content?","How often can your team review and approve posts?","What content has performed best or worst so far?","Do you have brand photos and materials ready, or should production be included?"],
+      "Branding and Logo Design":["Who is the main customer you want the brand to connect with?","What should people understand about your business at first glance?","Where will the logo and identity be used most: web, print, packaging, or signage?","What feels wrong or incomplete about the current identity?","Are there existing brand elements that must stay?","Who will review and approve the final direction?"],
+      "Graphic Design":["What specific asset do you need first: an ad, brochure, social post, presentation, or something else?","Where will people see it, and what should they do next?","Who is the target audience?","Do you have brand guidelines and copy ready?","What deadline and file formats do you need?","Who will give final approval?"],
+      "WordPress":["What should visitors be able to do on the WordPress site?","What is difficult to update or maintain right now?","Which pages and integrations are essential?","Do you already have hosting, a domain, and the content?","Who will maintain the site after launch?","Is there a launch date or event the project needs to meet?"],
+      "Custom Web Apps":["Who will use the app day to day?","What is the one task they need to complete?","How is that task handled today, step by step?","Where do errors, delays, or duplicate work happen?","Which systems must the app connect to?","What must be in the first release, and what can wait?"],
+      "CRM Setup":["Where do new leads come from?","How do you track each lead from first contact to a decision?","Where do follow-ups or handoffs fall through today?","Which reports do you need to see each week?","Which tools must the CRM connect with?","Who will use the CRM and own the process?"],
+      "AI Solutions":["Which repeated task takes the most staff time?","What information goes into that task, and what should come out?","How often does the task happen?","What kinds of mistakes would be unacceptable?","Where must a person review or approve the result?","What time saving or quality measure would make a pilot worthwhile?"],
+      "Mobile App Development":["Who is the app for?","What is the main task users need to complete?","Does the first release need iOS, Android, or both?","What existing systems must it connect with?","What is essential for version one, and what can wait?","How will you know users are getting value from the app?"],
+      "Other Services":["What business outcome are you trying to improve?","What is happening today?","What have you tried so far?","What is getting in the way?","What would a useful result look like?","Who else will help decide?"]
+    };
+    const questionCues={
+      "ZAQ 7-Step":"Ask one at a time. Pause after each answer and follow the detail they give you.",
+      "Alex Hormozi · CLOSER":"Clarify the result first. Ask one question, listen, then use their answer to choose the next.",
+      "Grant Cardone · Sales Process":"Ask directly and keep the conversation moving. Let them finish before the next question.",
+      "Jordan Belfort · Straight Line":"Keep each question focused on the goal, the gap, or what makes a provider feel credible.",
+      "Chris Voss · Tactical Empathy":"Ask calmly, leave space, and reflect their wording before you move to the next question.",
+      "Neil Rackham · SPIN":"Move from current situation to problem, impact, then the value of fixing it.",
+      "Jill Konrath · SNAP":"Keep the questions short and tied to the prospect's immediate priority.",
+      "Saad Sells · Call Style":"Ask in a natural, concise way. One question at a time; don't stack them.",
+      "Nicole Cruz · Call Style":"Keep the tone warm and conversational, and let the prospect do most of the talking."
+    };
     const scriptStyles={
       "ZAQ 7-Step":{
         stages:["Prepare","Introduction","Elevator pitch","Qualify","Handle objections","Present","Close"],
@@ -277,24 +303,35 @@
     function updatePitch(){
       const profile=serviceProfiles[service.value]||serviceProfiles["Other Services"];
       const n=facebookNeeds[service.value]||facebookNeeds["Other Services"];
+      const questions=serviceQuestions[service.value]||serviceQuestions["Other Services"];
       const selectedStyle=document.getElementById("style-select").value;
       const script=scriptStyles[selectedStyle]||scriptStyles["ZAQ 7-Step"];
       const prep="Review the prospect's Facebook post and business page, identify exactly what they asked for, and check that the service you offer matches. Have your real scope and fee ready. Do not claim you saw details that were not in the post.";
+      const cue=questionCues[selectedStyle]||questionCues["ZAQ 7-Step"];
       const lines=[
         ["01 · "+script.stages[0],"Preparation",prep],
         ["02 · "+script.stages[1],"Introduction",script.open(n)],
+        ["02A · PAUSE AND ASK","After the introduction",cue,[questions[0],questions[1]]],
         ["03 · "+script.stages[2],"Elevator pitch",script.pitch(profile)],
+        ["03A · PAUSE AND ASK","After the elevator pitch",cue,[questions[2],questions[3]]],
         ["04 · "+script.stages[3],"Qualifying",script.qualify(profile)],
+        ["04A · PAUSE AND ASK","After qualifying",cue,[questions[4],questions[5]]],
         ["05 · "+script.stages[4],"Handle objections",script.objection],
         ["06 · "+script.stages[5],"Presentation",script.present(profile)],
         ["07 · "+script.stages[6],"Close the deal",script.close]
       ];
       document.getElementById("flow-title").textContent=service.value+" · "+selectedStyle;
       const stages=document.getElementById("pitch-stages");stages.innerHTML="";
-      lines.forEach(([step,title,copy])=>{const article=document.createElement("article");article.className="stage";article.innerHTML="<small></small><strong></strong><p></p>";article.querySelector("small").textContent=step;article.querySelector("strong").textContent=title;article.querySelector("p").textContent=copy;stages.appendChild(article)});
+      lines.forEach(([step,title,copy,askList])=>{
+        const article=document.createElement("article");article.className="stage"+(askList?" questions":"");
+        article.innerHTML="<small></small><strong></strong><p></p>";
+        article.querySelector("small").textContent=step;article.querySelector("strong").textContent=title;article.querySelector("p").textContent=copy;
+        if(askList){const list=document.createElement("ol");askList.forEach(question=>{const item=document.createElement("li");item.textContent=question;list.appendChild(item)});article.appendChild(list)}
+        stages.appendChild(article)
+      });
       document.getElementById("pitch-note").textContent=frameworkNotes[selectedStyle]+" This call begins from a specific Facebook post, so it is a response to expressed interest, not a random cold call. Pause to listen and answer what the person actually says.";
       const links=document.getElementById("source-links");links.innerHTML="";
-      (sources[selectedStyle]||[]).forEach(([label,url])=>{const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;links.appendChild(a)});
+      (sources[selectedStyle]||[]).forEach(([label,url])=>{const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=label;links.appendChild(link)});
     }
     service.addEventListener("change",updatePitch);style.addEventListener("change",updatePitch);updatePitch();
   </script>
