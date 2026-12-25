@@ -2,302 +2,113 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f6f8fb">
-  <meta name="description" content="Your personal sales workspace for ZAQ Creative.">
-  <title>Sales Dashboard — ZAQ Creative</title>
+  <meta name="description" content="ZAQ Creative sales workspace">
+  <title>ZAQ Creative — Sales Desk</title>
   <style>
-    :root {
-      color-scheme: light;
-      --ink: #182337;
-      --muted: #79869a;
-      --soft: #9aa5b5;
-      --line: #e8ecf2;
-      --canvas: #f6f8fb;
-      --surface: #ffffff;
-      --surface-soft: #fbfcfe;
-      --navy: #17243a;
-      --navy-light: #22324a;
-      --sage: #9fbc91;
-      --sage-dark: #52734c;
-      --sage-pale: #edf5e9;
-      --blue: #5573cf;
-      --blue-pale: #eef2ff;
-      --amber: #d69c43;
-      --shadow: 0 10px 28px rgba(24, 35, 55, .045);
-      --shadow-hover: 0 16px 38px rgba(24, 35, 55, .09);
-      --radius: 16px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--canvas); color: var(--ink); font: 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    button { font: inherit; }
-    button:focus-visible { outline: 3px solid rgba(85, 115, 207, .35); outline-offset: 2px; }
-    .app { min-height: 100vh; display: grid; grid-template-columns: 258px minmax(0, 1fr); }
-    .sidebar { position: sticky; top: 0; height: 100vh; min-height: 660px; display: flex; flex-direction: column; padding: 25px 16px 18px; color: #e4eaf1; background: linear-gradient(165deg, #17243a 0%, #121d2f 100%); }
-    .brand { display: flex; align-items: center; gap: 11px; padding: 0 8px 28px; }
-    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; color: #183026; background: linear-gradient(140deg, #c5e6a1, #8ebd91); font-size: 12px; font-weight: 850; letter-spacing: -.4px; box-shadow: 0 5px 14px rgba(159,188,145,.2); }
-    .brand-name { color: #fff; font-size: 13px; font-weight: 720; letter-spacing: .1px; }
-    .brand-sub { margin-top: 2px; color: #94a2b5; font-size: 9px; text-transform: uppercase; letter-spacing: 1.45px; }
-    .nav-caption { margin: 1px 0 9px; padding: 0 12px; color: #78869a; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.55px; }
-    .nav { display: grid; gap: 4px; }
-    .nav-button { position: relative; width: 100%; display: flex; align-items: center; gap: 11px; padding: 10px 12px; border: 1px solid transparent; border-radius: 11px; color: #acb8c8; background: transparent; text-align: left; cursor: pointer; transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease; }
-    .nav-button:hover { color: #fff; background: rgba(255,255,255,.055); }
-    .nav-button:active { transform: scale(.985); }
-    .nav-button.active { color: #fff; background: rgba(255,255,255,.095); border-color: rgba(255,255,255,.045); box-shadow: inset 3px 0 0 #acd292; }
-    .nav-button.active .nav-icon { color: #bddd9b; }
-    .nav-icon { width: 17px; height: 17px; flex: 0 0 17px; color: #91a0b2; }
-    .nav-icon svg { width: 100%; height: 100%; stroke: currentColor; stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .nav-button span { font-size: 12px; font-weight: 570; }
-    .sidebar-spacer { flex: 1; }
-    .workspace-card { margin: 18px 2px 0; padding: 13px; border: 1px solid rgba(255,255,255,.09); border-radius: 13px; background: rgba(255,255,255,.045); }
-    .workspace-heading { display: flex; align-items: center; gap: 7px; color: #f4f7fa; font-size: 10px; font-weight: 680; }
-    .online-dot { width: 7px; height: 7px; border-radius: 99px; background: #add28f; box-shadow: 0 0 0 3px rgba(173,210,143,.12); }
-    .workspace-card p { margin: 7px 0 0; color: #91a0b3; font-size: 10px; line-height: 1.45; }
-    .owner { display: flex; align-items: center; gap: 9px; margin: 15px 4px 0; padding: 13px 3px 0; border-top: 1px solid rgba(255,255,255,.085); }
-    .avatar { width: 31px; height: 31px; display: grid; place-items: center; flex: 0 0 31px; border-radius: 50%; color: #314d85; background: #dce6fa; font-size: 10px; font-weight: 750; }
-    .owner strong { display: block; color: #e7edf5; font-size: 10px; font-weight: 650; }
-    .owner small { display: block; color: #8f9db0; font-size: 9px; }
-    .main { min-width: 0; padding: 0 40px 44px; }
-    .topbar { position: sticky; z-index: 5; top: 0; height: 70px; display: flex; align-items: center; justify-content: space-between; margin: 0 -40px; padding: 0 40px; border-bottom: 1px solid rgba(225,230,238,.82); background: rgba(246,248,251,.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-    .breadcrumb { display: flex; align-items: center; gap: 9px; color: var(--soft); font-size: 11px; }
-    .breadcrumb strong { color: #526076; font-weight: 650; }
-    .breadcrumb-sep { color: #c3cad4; }
-    .top-actions { display: flex; align-items: center; gap: 10px; }
-    .date-pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; color: #68758a; background: rgba(255,255,255,.76); font-size: 10px; }
-    .date-pill svg { width: 13px; height: 13px; stroke: #8a96a7; fill: none; stroke-width: 1.7; }
-    .top-avatar { width: 31px; height: 31px; display: grid; place-items: center; border: 2px solid white; border-radius: 50%; color: #38528c; background: #e4eafa; font-size: 9px; font-weight: 750; box-shadow: 0 2px 5px rgba(24,35,55,.08); }
-    .content { max-width: 1190px; margin: 0 auto; }
-    .welcome { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; padding: 31px 0 22px; }
-    .eyebrow { margin-bottom: 7px; color: var(--sage-dark); font-size: 9px; font-weight: 760; text-transform: uppercase; letter-spacing: 1.55px; }
-    h1 { margin: 0; color: var(--ink); font-size: clamp(25px, 2.3vw, 31px); font-weight: 730; line-height: 1.2; letter-spacing: -.95px; }
-    .welcome-copy { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
-    .welcome-actions { display: flex; align-items: center; gap: 9px; }
-    .button { min-height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px solid transparent; border-radius: 10px; font-size: 11px; font-weight: 670; cursor: pointer; transition: transform .16s ease, box-shadow .16s ease, background .16s ease; }
-    .button:hover { transform: translateY(-1px); box-shadow: 0 7px 15px rgba(23,36,58,.12); }
-    .button:active { transform: translateY(0) scale(.985); }
-    .button svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-    .button-primary { color: #fff; background: linear-gradient(135deg, #253751, #17243a); box-shadow: 0 5px 12px rgba(23,36,58,.14); }
-    .button-primary svg { color: #c4e39e; }
-    .button-secondary { color: #51637c; border-color: #e3e8ef; background: #fff; }
-    .section-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 11px 0 11px; }
-    .section-title { margin: 0; color: #334157; font-size: 12px; font-weight: 710; letter-spacing: -.1px; }
-    .section-note { color: #98a2b0; font-size: 10px; }
-    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 13px; }
-    .metric { position: relative; min-height: 111px; overflow: hidden; padding: 15px 16px 13px; border: 1px solid #e8ecf2; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
-    .metric:hover { transform: translateY(-2px); border-color: #dce4ec; box-shadow: var(--shadow-hover); }
-    .metric-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .metric-label { color: #748196; font-size: 10px; font-weight: 590; }
-    .metric-icon { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 9px; color: #6179bd; background: var(--blue-pale); }
-    .metric:nth-child(2) .metric-icon { color: #6d9767; background: var(--sage-pale); }
-    .metric:nth-child(3) .metric-icon { color: #be8c3a; background: #fbf4e8; }
-    .metric:nth-child(4) .metric-icon { color: #688a83; background: #edf5f2; }
-    .metric-icon svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 1.65; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .metric-value { margin-top: 8px; color: #18263c; font-size: 24px; font-weight: 740; line-height: 1.1; letter-spacing: -1px; }
-    .metric-foot { margin-top: 4px; color: #a0a9b5; font-size: 9px; }
-    .layout-two { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(260px,.85fr); gap: 14px; margin-top: 14px; }
-    .layout-lower { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(280px,.9fr); gap: 14px; margin-top: 14px; }
-    .card { min-width: 0; border: 1px solid #e8ecf2; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
-    .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 15px 17px 12px; }
-    .card-title { margin: 0; color: #2d3b51; font-size: 11px; font-weight: 720; }
-    .card-subtitle { margin: 3px 0 0; color: #97a1af; font-size: 9px; }
-    .link-button { display: inline-flex; align-items: center; gap: 5px; padding: 3px 0; border: 0; color: #536db6; background: none; font-size: 9px; font-weight: 680; cursor: pointer; white-space: nowrap; }
-    .link-button:hover { color: #334f9f; }
-    .link-button svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 1.8; }
-    .empty-activity { display: flex; align-items: center; gap: 12px; margin: 0 17px; padding: 17px 0 18px; border-top: 1px solid #f0f2f6; }
-    .empty-symbol { width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; border-radius: 11px; color: #8290a5; background: #f3f6fa; }
-    .empty-symbol svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    .empty-activity strong { display: block; color: #59667a; font-size: 10px; font-weight: 640; }
-    .empty-activity p { margin: 3px 0 0; color: #a0a9b5; font-size: 9px; }
-    .quick-list { padding: 0 12px 10px; }
-    .quick-action { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 6px; border: 0; border-top: 1px solid #f0f2f6; color: inherit; background: transparent; text-align: left; cursor: pointer; transition: background .15s ease; }
-    .quick-action:first-child { border-top: 0; }
-    .quick-action:hover { border-radius: 9px; background: #f8fafc; }
-    .quick-icon { width: 30px; height: 30px; flex: 0 0 30px; display: grid; place-items: center; border-radius: 9px; color: #6179bd; background: #eef2ff; }
-    .quick-action:nth-child(2) .quick-icon { color: #6d9767; background: #edf5e9; }
-    .quick-action:nth-child(3) .quick-icon { color: #b48a45; background: #fbf4e8; }
-    .quick-icon svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-    .quick-copy { min-width: 0; }
-    .quick-copy strong { display: block; color: #425067; font-size: 9px; font-weight: 670; }
-    .quick-copy small { display: block; margin-top: 1px; color: #98a2b1; font-size: 8px; }
-    .quick-arrow { margin-left: auto; color: #a8b1bd; font-size: 16px; }
-    .pipeline-card { padding-bottom: 14px; }
-    .pipeline-content { padding: 0 17px 3px; }
-    .pipeline-track { display: grid; grid-template-columns: repeat(4,1fr); gap: 7px; }
-    .pipeline-step { min-width: 0; padding: 11px 10px; border: 1px solid #edf0f4; border-radius: 11px; background: #fbfcfe; }
-    .pipeline-step span { display: block; overflow: hidden; color: #8691a2; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
-    .pipeline-step strong { display: block; margin-top: 4px; color: #536178; font-size: 15px; font-weight: 730; }
-    .pipeline-step:first-child { border-color: #e3ebda; background: #f7faf4; }
-    .pipeline-step:first-child span { color: #66805c; }
-    .pipeline-footer { margin: 10px 1px 0; color: #9ba5b1; font-size: 8px; }
-    .focus-card { padding: 15px 17px 16px; }
-    .focus-box { display: flex; align-items: center; gap: 11px; margin-top: 11px; padding: 12px; border: 1px solid #edf0f4; border-radius: 12px; background: linear-gradient(125deg,#fbfcfe,#f8fafc); }
-    .focus-mark { width: 31px; height: 31px; display: grid; place-items: center; flex: 0 0 31px; border-radius: 10px; color: #66835c; background: #edf5e8; }
-    .focus-mark svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-    .focus-box strong { display: block; color: #4b596d; font-size: 9px; font-weight: 660; }
-    .focus-box p { margin: 3px 0 0; color: #9ba5b1; font-size: 8px; }
-    .module-view { display: none; padding: 35px 0; animation: appear .22s ease; }
-    .module-view.visible { display: block; }
-    @keyframes appear { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-    .module-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 7px; }
-    .module-heading h1 { font-size: 26px; }
-    .module-badge { width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid #e5ebf4; border-radius: 13px; color: #5973bd; background: linear-gradient(145deg,#fff,#f2f5fb); box-shadow: 0 3px 10px rgba(24,35,55,.035); }
-    .module-badge svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-    .module-lead { margin: 0 0 20px 51px; color: var(--muted); font-size: 11px; }
-    .module-panel { max-width: 720px; padding: 19px; }
-    .module-empty { display: flex; align-items: flex-start; gap: 12px; padding: 16px; border: 1px dashed #dfe5ed; border-radius: 13px; background: #fbfcfe; }
-    .module-empty-icon { width: 34px; height: 34px; display: grid; place-items: center; flex: 0 0 34px; border-radius: 10px; color: #7082b6; background: #eef2ff; }
-    .module-empty-icon svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.6; }
-    .module-empty strong { display: block; color: #4b596e; font-size: 10px; }
-    .module-empty p { margin: 3px 0 0; color: #929dad; font-size: 9px; }
-    .toast { position: fixed; z-index: 20; right: 22px; bottom: 22px; max-width: 300px; padding: 11px 15px; border: 1px solid #dfe8d9; border-radius: 12px; color: #415c3b; background: #f5fbf0; box-shadow: 0 10px 30px rgba(24,35,55,.12); font-size: 10px; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
-    .toast.show { opacity: 1; transform: translateY(0); }
-    @media (max-width: 1050px) { .main { padding-right: 26px; padding-left: 26px; } .topbar { margin-right: -26px; margin-left: -26px; padding-right: 26px; padding-left: 26px; } .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-    @media (max-width: 760px) {
-      .app { grid-template-columns: 1fr; }
-      .sidebar { position: sticky; z-index: 10; top: 0; height: auto; min-height: 0; padding: 10px 12px 9px; box-shadow: 0 6px 20px rgba(18,29,47,.1); }
-      .brand { padding: 0 3px 9px; } .brand-mark { width: 32px; height: 32px; border-radius: 10px; }
-      .nav-caption, .sidebar-spacer, .workspace-card, .owner { display: none; }
-      .nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; } .nav::-webkit-scrollbar { display: none; }
-      .nav-button { width: auto; flex: 1 0 auto; justify-content: center; gap: 6px; padding: 8px 9px; }
-      .nav-button.active { box-shadow: inset 0 -2px 0 #acd292; }
-      .nav-button span { font-size: 9px; }
-      .main { padding: 0 16px 30px; }
-      .topbar { position: relative; height: 50px; margin: 0 -16px; padding: 0 16px; }
-      .date-pill { font-size: 9px; }
-      .welcome { align-items: flex-start; flex-direction: column; padding: 24px 0 19px; gap: 13px; }
-      .welcome h1 { font-size: 25px; }
-      .welcome-actions { width: 100%; } .welcome-actions .button { flex: 1; }
-      .layout-two, .layout-lower { grid-template-columns: 1fr; gap: 11px; margin-top: 11px; }
-      .section-note { font-size: 9px; }
-    }
-    @media (max-width: 390px) { .nav-button { padding: 8px 7px; gap: 4px; } .nav-button span { font-size: 8px; } .nav-icon { width: 14px; height: 14px; flex-basis: 14px; } .metrics { gap: 8px; } .metric { padding: 12px; } .date-pill { padding: 6px 8px; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+    :root{--ink:#19263b;--muted:#788599;--soft:#9aa5b4;--line:#e5eaf0;--canvas:#f6f8fb;--white:#fff;--navy:#17243a;--sage:#a9cb91;--sage-ink:#55714c;--sage-pale:#eff6e9;--blue:#5876ca;--blue-pale:#eff3ff;--amber:#b98639;--amber-pale:#fbf4e8;--shadow:0 12px 30px rgba(26,39,60,.055)}
+    *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5876ca55;outline-offset:2px}
+    .page{max-width:1080px;margin:0 auto;padding:0 28px 48px}.top{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px}.mark{height:35px;width:35px;border-radius:12px;background:linear-gradient(145deg,#c9e8a6,#91bb91);color:#203326;display:grid;place-items:center;font-size:11px;font-weight:850;box-shadow:0 4px 10px #80a57426}.brand strong{font-size:12px;letter-spacing:.1px}.brand small{display:block;color:#8894a4;font-size:9px;letter-spacing:1.1px;text-transform:uppercase}.owner{width:31px;height:31px;border-radius:50%;background:#e3eafb;color:#39538e;border:2px solid #fff;box-shadow:0 2px 7px #15243b13;display:grid;place-items:center;font-size:9px;font-weight:750}
+    .intro{padding:34px 0 23px}.eyebrow{font-size:9px;font-weight:760;letter-spacing:1.55px;text-transform:uppercase;color:var(--sage-ink);margin-bottom:7px}.intro h1{font-size:29px;letter-spacing:-.8px;line-height:1.2;margin:0;font-weight:730}.intro p{margin:7px 0 0;color:var(--muted);font-size:12px}
+    .tabs-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:5px;border:1px solid #e6ebf1;border-radius:15px;background:#fff;box-shadow:var(--shadow);max-width:490px}
+    .tab{position:relative;flex:1;display:flex;justify-content:center;align-items:center;gap:8px;min-height:42px;border:0;border-radius:11px;color:#758196;background:transparent;font-size:11px;font-weight:650;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+    .tab:hover{color:#334258;background:#f7f9fb}.tab.active{color:#fff;background:linear-gradient(135deg,#223650,#17243a);box-shadow:0 5px 11px #17243a20}.tab svg{height:15px;width:15px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .content{margin-top:18px}.pane{display:none;animation:fade .22s ease}.pane.active{display:block}@keyframes fade{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+    .panel{border:1px solid var(--line);border-radius:16px;background:var(--white);box-shadow:var(--shadow)}.panel-head{padding:18px 19px 13px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.panel-head h2{font-size:12px;margin:0;font-weight:720}.panel-head p{font-size:10px;color:var(--soft);margin:3px 0 0}
+    .tools{display:flex;gap:9px;padding:0 19px 14px}.search{position:relative;flex:1;min-width:160px}.search svg{position:absolute;left:11px;top:10px;height:15px;width:15px;stroke:#9aa5b4;fill:none;stroke-width:1.7}.search input,.select{height:36px;width:100%;border:1px solid #e5eaf0;border-radius:10px;color:#47556a;background:#fff;font-size:10px}.search input{padding:0 11px 0 33px}.search input::placeholder{color:#a0a9b6}.select{padding:0 30px 0 10px;cursor:pointer}
+    .objections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:0 19px 19px}.objection{border:1px solid #e9edf2;border-radius:13px;background:linear-gradient(150deg,#fff,#fcfdfe);padding:14px;transition:transform .16s,border-color .16s,box-shadow .16s}.objection:hover{transform:translateY(-1px);border-color:#dce5db;box-shadow:0 8px 18px #2336500a}.objection-top{display:flex;align-items:flex-start;justify-content:space-between;gap:9px}.objection h3{margin:0;color:#2b3950;font-size:11px;font-weight:700;line-height:1.4}.tag{flex:none;padding:3px 7px;border-radius:999px;color:var(--sage-ink);background:var(--sage-pale);font-size:8px;font-weight:680}.concern{margin:8px 0 11px;color:#8a95a4;font-size:9px}.response{padding:10px 11px;border-radius:10px;background:#f7f9fb;color:#4a586d;font-size:10px;line-height:1.55}.response b{display:block;margin-bottom:3px;color:#788599;font-size:8px;text-transform:uppercase;letter-spacing:.7px}.follow{margin:9px 0 0;color:#72809a;font-size:9px}.follow b{color:#60749d;font-weight:680}
+    .empty-results{display:none;grid-column:1/-1;padding:28px 15px;text-align:center;color:#8a95a4;font-size:10px}
+    .pitch-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 19px 16px}.field label{display:block;margin:0 0 6px;color:#798599;font-size:9px;font-weight:650}.field .select{height:39px;font-size:10px}
+    .pitch-empty{margin:0 19px 19px;padding:19px;border:1px dashed #dce4eb;border-radius:13px;background:#fbfcfe;display:flex;align-items:flex-start;gap:12px}.pitch-icon{height:34px;width:34px;flex:0 0 34px;display:grid;place-items:center;color:#5876ca;background:var(--blue-pale);border-radius:10px}.pitch-icon svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.pitch-empty strong{display:block;color:#45536a;font-size:10px}.pitch-empty p{margin:4px 0 0;color:#909baa;font-size:9px;line-height:1.55}
+    .flow{display:none;margin:0 19px 19px}.flow.show{display:block}.flow-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.flow-top strong{font-size:10px;color:#46546a}.saved-tag{font-size:8px;color:var(--sage-ink);background:var(--sage-pale);border-radius:999px;padding:4px 8px}.stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stage{padding:11px;border:1px solid #e9edf2;border-radius:11px;background:#fff}.stage small{color:#8a97a7;font-size:8px;text-transform:uppercase;letter-spacing:.8px}.stage strong{display:block;color:#3e4d64;font-size:9px;margin-top:3px}.stage p{color:#8591a1;font-size:8px;margin:4px 0 0}
+    .footnote{margin-top:13px;text-align:center;color:#a2abb7;font-size:9px}
+    @media(max-width:650px){.page{padding:0 15px 28px}.top{height:58px}.intro{padding:25px 0 18px}.intro h1{font-size:25px}.tabs-wrap{max-width:none}.content{margin-top:13px}.panel-head{padding:15px 14px 12px}.tools{padding:0 14px 12px;flex-direction:column}.objections{grid-template-columns:1fr;padding:0 14px 14px}.pitch-controls{padding:0 14px 13px;grid-template-columns:1fr}.pitch-empty,.flow{margin-right:14px;margin-left:14px}.pitch-empty{margin-bottom:14px}.stages{grid-template-columns:1fr 1fr}}
+    @media(max-width:380px){.stage{padding:9px}.tab{font-size:10px;gap:6px}.tab svg{width:14px;height:14px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
   </style>
 </head>
 <body>
-  <div class="app">
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-mark">ZAQ</div>
-        <div><div class="brand-name">ZAQ Creative</div><div class="brand-sub">Sales command center</div></div>
+  <main class="page">
+    <header class="top"><div class="brand"><div class="mark">ZAQ</div><div><strong>ZAQ Creative</strong><small>Sales desk</small></div></div><div class="owner" aria-label="Workspace owner">TK</div></header>
+    <section class="intro"><div class="eyebrow">ZAQ CREATIVE · SALES WORKSPACE</div><h1>Sales desk</h1><p>Keep your call support close and your screen clear.</p></section>
+    <div class="tabs-wrap" role="tablist" aria-label="Sales workspace">
+      <button class="tab active" id="tab-rebuttals" role="tab" aria-selected="true" aria-controls="pane-rebuttals" data-tab="rebuttals"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>Rebuttals</button>
+      <button class="tab" id="tab-pitch" role="tab" aria-selected="false" aria-controls="pane-pitch" data-tab="pitch"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 1 4 16.5z"/><path d="M4 16.5A2.5 2.5 0 0 1 6.5 14H20M8 7h8M8 10h6"/></svg>Sales Pitch</button>
+    </div>
+
+    <section class="content">
+      <div class="pane active" id="pane-rebuttals" role="tabpanel" aria-labelledby="tab-rebuttals">
+        <div class="panel">
+          <div class="panel-head"><div><h2>Rebuttal library</h2><p>Search a concern and keep the conversation moving naturally.</p></div></div>
+          <div class="tools">
+            <label class="search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="rebuttal-search" type="search" placeholder="Search objections or concerns…" aria-label="Search rebuttals"></label>
+            <select class="select" id="category-filter" aria-label="Filter by category"><option value="all">All categories</option><option value="pricing">Pricing</option><option value="timing">Timing</option><option value="provider">Current provider</option><option value="results">Results</option><option value="information">More information</option></select>
+          </div>
+          <div class="objections" id="objections"></div>
+        </div>
       </div>
-      <div class="nav-caption">Workspace</div>
-      <nav class="nav" aria-label="Main navigation">
-        <button class="nav-button active" data-view="dashboard" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></span><span>Dashboard</span></button>
-        <button class="nav-button" data-view="call-builder"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H9l2 5-2 1.5a14 14 0 0 0 6.5 6.5L17 13l5 2v1.5a2.5 2.5 0 0 1-2.5 2.5C11 19 5 13 5 4.5Z"/><path d="M15 3h6v6M21 3l-7 7"/></svg></span><span>Call Builder</span></button>
-        <button class="nav-button" data-view="rebuttals"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg></span><span>Rebuttals</span></button>
-        <button class="nav-button" data-view="knowledge"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 1 4 16.5z"/><path d="M4 16.5A2.5 2.5 0 0 1 6.5 14H20M8 7h8M8 10h6"/></svg></span><span>Sales Knowledge</span></button>
-        <button class="nav-button" data-view="history"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.7-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></span><span>Call History</span></button>
-      </nav>
-      <div class="sidebar-spacer"></div>
-      <div class="workspace-card"><div class="workspace-heading"><span class="online-dot"></span>Personal workspace</div><p>One focused place for your ZAQ Creative sales work.</p></div>
-      <div class="owner"><div class="avatar">TK</div><div><strong>Workspace owner</strong><small>ZAQ Creative</small></div></div>
-    </aside>
 
-    <main class="main">
-      <header class="topbar">
-        <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-sep">/</span><strong id="breadcrumb-current">Dashboard</strong></div>
-        <div class="top-actions"><span class="date-pill"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span id="current-date">Today</span></span><div class="top-avatar" aria-label="Workspace owner">TK</div></div>
-      </header>
-
-      <div class="content">
-        <section id="dashboard-view">
-          <div class="welcome">
-            <div><div class="eyebrow">ZAQ CREATIVE · PERSONAL WORKSPACE</div><h1>Welcome to your sales dashboard.</h1><p class="welcome-copy">Your conversations, follow-ups, and next steps in one clear view.</p></div>
-            <div class="welcome-actions">
-              <button class="button button-secondary" data-go="history"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.7-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>View calls</button>
-              <button class="button button-primary" data-go="call-builder"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Start a call</button>
+      <div class="pane" id="pane-pitch" role="tabpanel" aria-labelledby="tab-pitch">
+        <div class="panel">
+          <div class="panel-head"><div><h2>Sales pitch</h2><p>Choose a service and style to open its saved call structure.</p></div></div>
+          <div class="pitch-controls">
+            <div class="field"><label for="service-select">SERVICE</label><select id="service-select" class="select"><option>Website Development</option><option>Grant Writing</option><option>SEO</option><option>Social Media Management</option><option>Digital Marketing</option><option>Branding</option><option>CRM</option><option>AI Solutions</option><option>Other Services</option></select></div>
+            <div class="field"><label for="style-select">SALES STYLE</label><select id="style-select" class="select"><option>Your Own Style</option><option>Consultative</option><option>Alex Hormozi</option><option>Grant Cardone</option><option>Jordan Belfort</option></select></div>
+          </div>
+          <div class="flow" id="website-own-flow">
+            <div class="flow-top"><strong>Website Development · Your Own Style</strong><span class="saved-tag">Saved starter flow</span></div>
+            <div class="stages">
+              <article class="stage"><small>01 · Open</small><strong>Confirm this is a good time</strong><p>Introduce yourself and ask permission to continue.</p></article>
+              <article class="stage"><small>02 · Discover</small><strong>Understand the business goal</strong><p>Ask what the website needs to help the business do.</p></article>
+              <article class="stage"><small>03 · Explore</small><strong>Clarify needs and constraints</strong><p>Cover current site, key features, timing, budget, and decision makers.</p></article>
+              <article class="stage"><small>04 · Present</small><strong>Connect the service to their needs</strong><p>Discuss only the relevant scope; don’t promise unverified results.</p></article>
+              <article class="stage"><small>05 · Agree</small><strong>Choose a clear next step</strong><p>Confirm whether to share an overview, discuss packages, or prepare a proposal.</p></article>
+              <article class="stage"><small>06 · Follow up</small><strong>Confirm ownership and timing</strong><p>Agree who will do what and when you’ll reconnect.</p></article>
             </div>
           </div>
-
-          <div class="section-row"><h2 class="section-title">Pipeline overview</h2><span class="section-note">Live totals from saved records</span></div>
-          <div class="metrics">
-            <article class="metric"><div class="metric-top"><span class="metric-label">Total leads</span><span class="metric-icon"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20M9.5 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 11a3.5 3.5 0 0 0 0-7M17 14.5a4 4 0 0 1 4 4V20"/></svg></span></div><div class="metric-value">0</div><div class="metric-foot">No lead records yet</div></article>
-            <article class="metric"><div class="metric-top"><span class="metric-label">New leads</span><span class="metric-icon"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/><path d="M12 9v6M9 12h6"/></svg></span></div><div class="metric-value">0</div><div class="metric-foot">Ready for first contact</div></article>
-            <article class="metric"><div class="metric-top"><span class="metric-label">Calls completed</span><span class="metric-icon"><svg viewBox="0 0 24 24"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H9l2 5-2 1.5a14 14 0 0 0 6.5 6.5L17 13l5 2v1.5a2.5 2.5 0 0 1-2.5 2.5C11 19 5 13 5 4.5Z"/></svg></span></div><div class="metric-value">0</div><div class="metric-foot">No call history yet</div></article>
-            <article class="metric"><div class="metric-top"><span class="metric-label">Follow-ups pending</span><span class="metric-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 14v3l2 1"/></svg></span></div><div class="metric-value">0</div><div class="metric-foot">Nothing scheduled yet</div></article>
-          </div>
-
-          <div class="layout-two">
-            <section class="card">
-              <div class="card-header"><div><h2 class="card-title">Recent activity</h2><p class="card-subtitle">Your latest calls and lead updates</p></div><button class="link-button" data-go="history">Open call history <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-              <div class="empty-activity"><span class="empty-symbol"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></span><div><strong>Your activity will appear here</strong><p>Save a call to start building your history.</p></div></div>
-            </section>
-            <section class="card">
-              <div class="card-header"><div><h2 class="card-title">Quick access</h2><p class="card-subtitle">Jump into your sales workflow</p></div></div>
-              <div class="quick-list">
-                <button class="quick-action" data-go="call-builder"><span class="quick-icon"><svg viewBox="0 0 24 24"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H9l2 5-2 1.5a14 14 0 0 0 6.5 6.5L17 13l5 2v1.5a2.5 2.5 0 0 1-2.5 2.5C11 19 5 13 5 4.5Z"/></svg></span><span class="quick-copy"><strong>Prepare a call</strong><small>Open your Call Builder</small></span><span class="quick-arrow">›</span></button>
-                <button class="quick-action" data-go="rebuttals"><span class="quick-icon"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg></span><span class="quick-copy"><strong>Find an objection response</strong><small>Search your rebuttal library</small></span><span class="quick-arrow">›</span></button>
-                <button class="quick-action" data-go="knowledge"><span class="quick-icon"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 1 4 16.5z"/><path d="M4 16.5A2.5 2.5 0 0 1 6.5 14H20"/></svg></span><span class="quick-copy"><strong>Study a sales method</strong><small>Open Sales Knowledge</small></span><span class="quick-arrow">›</span></button>
-              </div>
-            </section>
-          </div>
-
-          <div class="layout-lower">
-            <section class="card pipeline-card">
-              <div class="card-header"><div><h2 class="card-title">Lead pipeline</h2><p class="card-subtitle">A quick view of where opportunities stand</p></div><button class="link-button" data-go="history">View records <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-              <div class="pipeline-content"><div class="pipeline-track">
-                <div class="pipeline-step"><span>New</span><strong>0</strong></div><div class="pipeline-step"><span>Contacted</span><strong>0</strong></div><div class="pipeline-step"><span>Discovery</span><strong>0</strong></div><div class="pipeline-step"><span>Proposal</span><strong>0</strong></div>
-              </div><p class="pipeline-footer">Pipeline counts will update when lead tracking is connected.</p></div>
-            </section>
-            <section class="card focus-card">
-              <div class="card-header" style="padding:0"><div><h2 class="card-title">Today's focus</h2><p class="card-subtitle">One useful next step</p></div><span class="metric-icon" style="color:#6d9767;background:#edf5e9"><svg viewBox="0 0 24 24"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg></span></div>
-              <div class="focus-box"><span class="focus-mark"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></span><div><strong>Start with a real conversation</strong><p>Your next step will appear here as your records grow.</p></div></div>
-            </section>
-          </div>
-        </section>
-
-        <section id="module-view" class="module-view" aria-live="polite">
-          <div class="module-heading"><span id="module-icon" class="module-badge"></span><h1 id="module-title"></h1></div>
-          <p id="module-lead" class="module-lead"></p>
-          <section class="card module-panel"><div class="module-empty"><span class="module-empty-icon" id="module-empty-icon"></span><div><strong id="module-empty-title"></strong><p id="module-empty-copy"></p></div></div></section>
-        </section>
+          <div class="pitch-empty" id="pitch-empty"><span class="pitch-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></span><div><strong id="pitch-empty-title">No saved flow for this selection yet</strong><p id="pitch-empty-copy">The selected service and style need a reviewed, pre-saved structure before a pitch can appear here. No pitch is generated on selection.</p></div></div>
+        </div>
       </div>
-    </main>
-  </div>
-  <div id="toast" class="toast" role="status"></div>
+    </section>
+    <p class="footnote">Your sales workspace · ZAQ Creative</p>
+  </main>
   <script>
-    const iconSet = {
-      dashboard: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>',
-      "call-builder": '<svg viewBox="0 0 24 24"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H9l2 5-2 1.5a14 14 0 0 0 6.5 6.5L17 13l5 2v1.5a2.5 2.5 0 0 1-2.5 2.5C11 19 5 13 5 4.5Z"/></svg>',
-      rebuttals: '<svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/></svg>',
-      knowledge: '<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 1 4 16.5z"/><path d="M4 16.5A2.5 2.5 0 0 1 6.5 14H20"/></svg>',
-      history: '<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.7-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>'
-    };
-    const views = {
-      dashboard: { name:"Dashboard" },
-      "call-builder": { name:"Call Builder", lead:"Prepare a structured sales conversation around the service you offer.", title:"Your call workspace is ready", copy:"Saved service flows, personality styles, and discovery questions will appear here as the Call Builder is developed." },
-      rebuttals: { name:"Rebuttals", lead:"Find clear, considerate responses to common prospect concerns.", title:"Your rebuttal library is ready to grow", copy:"Service-specific objections, response options, follow-up questions, and references will live here." },
-      knowledge: { name:"Sales Knowledge", lead:"Study documented approaches and build your own sales system.", title:"Make this your learning space", copy:"Sourced frameworks, practice notes, and your own successful techniques will be organized here." },
-      history: { name:"Call History", lead:"Keep lead details, outcomes, notes, and follow-up actions together.", title:"No calls saved yet", copy:"Your call records will appear here after call history and secure data storage are connected." }
-    };
-    function setView(id) {
-      const view = views[id] || views.dashboard;
-      const dashboard = id === "dashboard";
-      document.getElementById("dashboard-view").hidden = !dashboard;
-      document.getElementById("module-view").classList.toggle("visible", !dashboard);
-      document.querySelectorAll(".nav-button").forEach(button => {
-        const active = button.dataset.view === id;
-        button.classList.toggle("active", active);
-        if (active) button.setAttribute("aria-current", "page");
-        else button.removeAttribute("aria-current");
+    const items=[
+      {category:"pricing",label:"Pricing",objection:"“Your price is too high.”",concern:"The cost may not feel aligned with the expected value or available budget.",response:"That’s fair. Which part of the scope or investment feels most difficult to match right now?",follow:"What budget range were you hoping to stay within?"},
+      {category:"timing",label:"Timing",objection:"“I need to think about it.”",concern:"There may be an unanswered question or a decision they are not ready to make.",response:"Of course. What would be most useful for you to think through before deciding?",follow:"Is there a particular concern I can clarify?"},
+      {category:"provider",label:"Current provider",objection:"“I already have an agency.”",concern:"They may be satisfied with their current provider or see no reason to change.",response:"That makes sense. Is there any part of your current setup you’re still looking to improve?",follow:"What would you want a new partner to handle differently?"},
+      {category:"results",label:"Results",objection:"“Can you guarantee results?”",concern:"They want confidence about outcomes and project risk.",response:"We can’t guarantee a specific outcome. We can agree on the scope, milestones, and how progress will be measured before work begins.",follow:"Which outcome matters most to you?"},
+      {category:"information",label:"More information",objection:"“Send me more information.”",concern:"They may need something specific to evaluate the service or share with someone else.",response:"Happy to. To make it relevant, which service or question should I focus the information on?",follow:"Who else will review it with you?"}
+    ];
+    const list=document.getElementById("objections");
+    const search=document.getElementById("rebuttal-search");
+    const filter=document.getElementById("category-filter");
+    function renderRebuttals(){
+      const q=search.value.trim().toLowerCase(), category=filter.value;
+      const matches=items.filter(item=>(category==="all"||item.category===category)&&[item.objection,item.concern,item.response,item.follow,item.label].some(value=>value.toLowerCase().includes(q)));
+      list.innerHTML="";
+      if(!matches.length){list.innerHTML='<div class="empty-results" style="display:block">No matching rebuttals. Try a different search.</div>';return}
+      matches.forEach(item=>{
+        const card=document.createElement("article");card.className="objection";
+        card.innerHTML='<div class="objection-top"><h3></h3><span class="tag"></span></div><p class="concern"></p><div class="response"><b>Short response</b><span></span></div><p class="follow"><b>Follow-up · </b><span></span></p>';
+        card.querySelector("h3").textContent=item.objection;card.querySelector(".tag").textContent=item.label;card.querySelector(".concern").textContent=item.concern;card.querySelector(".response span").textContent=item.response;card.querySelector(".follow span").textContent=item.follow;
+        list.appendChild(card);
       });
-      document.getElementById("breadcrumb-current").textContent = view.name;
-      if (!dashboard) {
-        document.getElementById("module-icon").innerHTML = iconSet[id] || iconSet.dashboard;
-        document.getElementById("module-empty-icon").innerHTML = iconSet[id] || iconSet.dashboard;
-        document.getElementById("module-title").textContent = view.name;
-        document.getElementById("module-lead").textContent = view.lead;
-        document.getElementById("module-empty-title").textContent = view.title;
-        document.getElementById("module-empty-copy").textContent = view.copy;
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    document.querySelectorAll("[data-view]").forEach(button => button.addEventListener("click", () => setView(button.dataset.view)));
-    document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click", () => setView(button.dataset.go)));
-    const date = new Intl.DateTimeFormat(undefined, { weekday:"short", month:"short", day:"numeric" }).format(new Date());
-    document.getElementById("current-date").textContent = date;
+    document.querySelectorAll("[data-tab]").forEach(button=>button.addEventListener("click",()=>{
+      document.querySelectorAll("[data-tab]").forEach(tab=>{const active=tab===button;tab.classList.toggle("active",active);tab.setAttribute("aria-selected",String(active))});
+      document.querySelectorAll(".pane").forEach(pane=>pane.classList.toggle("active",pane.id===button.getAttribute("aria-controls")));
+    }));
+    search.addEventListener("input",renderRebuttals);filter.addEventListener("change",renderRebuttals);renderRebuttals();
+    const service=document.getElementById("service-select"),style=document.getElementById("style-select");
+    function updatePitch(){
+      const saved=service.value==="Website Development"&&style.value==="Your Own Style";
+      document.getElementById("website-own-flow").classList.toggle("show",saved);
+      document.getElementById("pitch-empty").style.display=saved?"none":"flex";
+      document.getElementById("pitch-empty-title").textContent="No saved flow for "+service.value+" · "+style.value;
+    }
+    service.addEventListener("change",updatePitch);style.addEventListener("change",updatePitch);updatePitch();
   </script>
 </body>
 </html>
